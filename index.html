@@ -566,6 +566,40 @@ main:has(.brand-hero) {
   margin-top: -0.5vw;
   pointer-events: none;
 }
+.hero-tagline {
+  --caption-violet: #5540b5;
+  --caption-pink: #a23176;
+  --caption-coral: #b34332;
+  --caption-teal: #047565;
+  position: relative;
+  z-index: 4;
+  width: fit-content;
+  max-width: 100%;
+  margin: clamp(-46px, -3.4vw, -20px) auto clamp(8px, 1.6vw, 22px);
+  text-align: center;
+  font-size: clamp(1.25rem, 3.65vw, 3rem);
+  font-weight: 750;
+  line-height: 1.15;
+}
+.hero-tagline span { display: inline-block; }
+[data-theme="dark"] .hero-tagline {
+  --caption-violet: #b9a7ff;
+  --caption-pink: #f796ca;
+  --caption-coral: #ffb087;
+  --caption-teal: #7de1c6;
+}
+@supports (background-clip: text) {
+  .hero-tagline {
+    background: linear-gradient(90deg, var(--caption-violet), var(--caption-pink), var(--caption-coral), var(--caption-teal));
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-tagline[data-caption-morph] {
+    opacity: var(--caption-reveal, 0);
+  }
+}
 crew-motion {
   position: fixed;
   z-index: 3;
@@ -1756,7 +1790,7 @@ dialog::backdrop {
     display: none;
   }
 </style>
-<script type="application/json" id="devcrew-demo-data">{"routes": {"/me": {"bio": "Демонстрационный профиль DevCrew. Данные вымышлены.", "email": "dev@devcrew.local", "id": 1, "level": "middle", "name": "Алексей Морозов", "role": "developer", "specialty": "backend", "stack": "Go, PostgreSQL, Docker", "timezone": "UTC+3"}, "/dashboard": {"activity": [], "events": [{"created_at": "2026-12-10 19:20:24", "deadline": "2027-01-10", "description": "Создайте инструмент, который делает повседневную работу команды проще. За выходные пройдите путь от идеи до работающего прототипа. Оцениваем пользу, реализацию и презентацию.", "id": 1, "owner_id": 3, "owner_name": "Даниил · Tech Events", "participant_count": 6, "status": "registration", "team_count": 0, "team_size": 3, "title": "Build Weekend 2026", "track": "Продуктивность команд"}], "orders": [{"application_count": 0, "budget": 45000, "created_at": "2026-12-10 19:20:24", "deadline": "2027-01-10", "description": "Создать бота с базой ответов, передачей обращения оператору и журналом диалогов. Приложить документацию и сценарии проверки.", "id": 3, "owner_id": 2, "owner_name": "Мария · Bright Studio", "result_note": "", "result_url": "", "stack": "Go, Telegram API", "status": "open", "team_id": null, "team_name": null, "title": "Telegram-бот для поддержки клиентов"}, {"application_count": 0, "budget": 85000, "created_at": "2026-12-10 19:20:24", "deadline": "2027-01-10", "description": "Разработать календарь переговорных комнат, форму бронирования и панель администратора. Предусмотреть проверку пересекающихся бронирований.", "id": 2, "owner_id": 2, "owner_name": "Мария · Bright Studio", "result_note": "", "result_url": "", "stack": "TypeScript, Go", "status": "open", "team_id": null, "team_name": null, "title": "Сервис бронирования переговорных"}, {"application_count": 0, "budget": 120000, "created_at": "2026-12-10 19:20:24", "deadline": "2027-01-10", "description": "Нужен кабинет ученика: список курсов, прогресс обучения и расписание. Результат — работающий адаптивный прототип с исходным кодом и инструкцией по запуску.", "id": 1, "owner_id": 2, "owner_name": "Мария · Bright Studio", "result_note": "", "result_url": "", "stack": "React, Go, PostgreSQL", "status": "open", "team_id": null, "team_name": null, "title": "Личный кабинет для онлайн-школы"}], "stats": {"demo_earnings": 0, "done_tasks": 0, "my_teams": 1, "open_events": 1, "open_orders": 3}, "teams": [{"completed_orders": 0, "created_at": "2026-12-10 19:20:24", "description": "Создаём полезные цифровые продукты для малого бизнеса. Ищем людей, которым нравится доводить идеи до релиза.", "done_tasks": 1, "goal": "commercial", "id": 1, "member_count": 3, "name": "Orbit Crew", "open_roles": "QA, DevOps", "owner_id": 1, "owner_name": "Алексей Морозов", "stack": "Go, React, PostgreSQL", "status": "recruiting"}]}, "/teams": [{"completed_orders": 0, "created_at": "2026-12-10 19:20:24", "description": "Разрабатываем мобильное приложение для студенческих сообществ. Учимся, делимся опытом и выпускаем вместе.", "done_tasks": 0, "goal": "pet", "id": 3, "member_count": 1, "name": "Open Campus", "open_roles": "Backend, Design", "owner_id": 8, "owner_name": "Марк Соколов", "stack": "Flutter, Dart, Firebase", "status": "recruiting"}, {"completed_orders": 0, "created_at": "2026-12-10 19:20:24", "description": "Небольшая команда разработки веб-сервисов. Открыты к предложениям о работе и новым проектам.", "done_tasks": 0, "goal": "commercial", "id": 2, "member_count": 3, "name": "Pixel Union", "open_roles": "", "owner_id": 7, "owner_name": "Полина Белова", "stack": "Go, TypeScript, Figma", "status": "available"}, {"completed_orders": 0, "created_at": "2026-12-10 19:20:24", "description": "Создаём полезные цифровые продукты для малого бизнеса. Ищем людей, которым нравится доводить идеи до релиза.", "done_tasks": 1, "goal": "commercial", "id": 1, "member_count": 3, "name": "Orbit Crew", "open_roles": "QA, DevOps", "owner_id": 1, "owner_name": "Алексей Морозов", "stack": "Go, React, PostgreSQL", "status": "recruiting"}], "/orders": [{"application_count": 0, "budget": 45000, "created_at": "2026-12-10 19:20:24", "deadline": "2027-01-10", "description": "Создать бота с базой ответов, передачей обращения оператору и журналом диалогов. Приложить документацию и сценарии проверки.", "id": 3, "owner_id": 2, "owner_name": "Мария · Bright Studio", "result_note": "", "result_url": "", "stack": "Go, Telegram API", "status": "open", "team_id": null, "team_name": null, "title": "Telegram-бот для поддержки клиентов"}, {"application_count": 0, "budget": 85000, "created_at": "2026-12-10 19:20:24", "deadline": "2027-01-10", "description": "Разработать календарь переговорных комнат, форму бронирования и панель администратора. Предусмотреть проверку пересекающихся бронирований.", "id": 2, "owner_id": 2, "owner_name": "Мария · Bright Studio", "result_note": "", "result_url": "", "stack": "TypeScript, Go", "status": "open", "team_id": null, "team_name": null, "title": "Сервис бронирования переговорных"}, {"application_count": 0, "budget": 120000, "created_at": "2026-12-10 19:20:24", "deadline": "2027-01-10", "description": "Нужен кабинет ученика: список курсов, прогресс обучения и расписание. Результат — работающий адаптивный прототип с исходным кодом и инструкцией по запуску.", "id": 1, "owner_id": 2, "owner_name": "Мария · Bright Studio", "result_note": "", "result_url": "", "stack": "React, Go, PostgreSQL", "status": "open", "team_id": null, "team_name": null, "title": "Личный кабинет для онлайн-школы"}], "/events": [{"created_at": "2026-12-10 19:20:24", "deadline": "2027-01-10", "description": "Создайте инструмент, который делает повседневную работу команды проще. За выходные пройдите путь от идеи до работающего прототипа. Оцениваем пользу, реализацию и презентацию.", "id": 1, "owner_id": 3, "owner_name": "Даниил · Tech Events", "participant_count": 6, "status": "registration", "team_count": 0, "team_size": 3, "title": "Build Weekend 2026", "track": "Продуктивность команд"}], "/health": {"demo": true, "payments": "simulation", "status": "ok"}, "/teams/3": {"completed_orders": 0, "created_at": "2026-12-10 19:20:24", "description": "Разрабатываем мобильное приложение для студенческих сообществ. Учимся, делимся опытом и выпускаем вместе.", "done_tasks": 0, "event_results": [], "goal": "pet", "id": 3, "is_member": false, "member_count": 1, "members": [{"done_tasks": 0, "id": 8, "level": "junior", "name": "Марк Соколов", "rating": null, "role": "lead", "specialty": "mobile", "stack": "Flutter, Dart"}], "name": "Open Campus", "open_roles": "Backend, Design", "owner_id": 8, "owner_name": "Марк Соколов", "portfolio": [], "stack": "Flutter, Dart, Firebase", "status": "recruiting"}, "/teams/2": {"completed_orders": 0, "created_at": "2026-12-10 19:20:24", "description": "Небольшая команда разработки веб-сервисов. Открыты к предложениям о работе и новым проектам.", "done_tasks": 0, "event_results": [], "goal": "commercial", "id": 2, "is_member": false, "member_count": 3, "members": [{"done_tasks": 0, "id": 7, "level": "senior", "name": "Полина Белова", "rating": null, "role": "lead", "specialty": "backend", "stack": "Go, Redis, PostgreSQL"}, {"done_tasks": 0, "id": 9, "level": "middle", "name": "Ева Орлова", "rating": null, "role": "qa", "specialty": "qa", "stack": "Playwright, Python"}, {"done_tasks": 0, "id": 10, "level": "junior", "name": "Никита Ли", "rating": null, "role": "fullstack", "specialty": "fullstack", "stack": "React, Node.js"}], "name": "Pixel Union", "open_roles": "", "owner_id": 7, "owner_name": "Полина Белова", "portfolio": [], "stack": "Go, TypeScript, Figma", "status": "available"}, "/teams/1": {"applications": [], "completed_orders": 0, "created_at": "2026-12-10 19:20:24", "description": "Создаём полезные цифровые продукты для малого бизнеса. Ищем людей, которым нравится доводить идеи до релиза.", "done_tasks": 1, "event_results": [], "goal": "commercial", "id": 1, "invitations": [], "is_member": true, "member_count": 3, "members": [{"done_tasks": 0, "id": 1, "level": "middle", "name": "Алексей Морозов", "rating": null, "role": "lead", "specialty": "backend", "stack": "Go, PostgreSQL, Docker"}, {"done_tasks": 0, "id": 5, "level": "middle", "name": "София Ким", "rating": null, "role": "frontend", "specialty": "frontend", "stack": "React, TypeScript, CSS"}, {"done_tasks": 1, "id": 6, "level": "junior", "name": "Илья Волков", "rating": null, "role": "design", "specialty": "design", "stack": "Figma, UI/UX"}], "messages": [{"author_name": "София Ким", "body": "Всем привет! Добавила задачу по компонентам. Давайте начнём с карточки заказа.", "created_at": "2026-12-10 19:20:24", "id": 1, "team_id": 1, "user_id": 5}, {"author_name": "Алексей Морозов", "body": "Отлично, беру API. Сегодня согласуем форматы ответов.", "created_at": "2026-12-10 19:20:24", "id": 2, "team_id": 1, "user_id": 1}], "name": "Orbit Crew", "open_roles": "QA, DevOps", "owner_id": 1, "owner_name": "Алексей Морозов", "portfolio": [], "reviews": [], "stack": "Go, React, PostgreSQL", "status": "recruiting", "tasks": [{"assignee_id": 6, "assignee_name": "Илья Волков", "created_at": "2026-12-10 19:20:24", "deadline": "", "description": "Путь от регистрации до первого заказа.", "id": 3, "status": "done", "team_id": 1, "title": "Подготовить пользовательские сценарии"}, {"assignee_id": 5, "assignee_name": "София Ким", "created_at": "2026-12-10 19:20:24", "deadline": "", "description": "Карточки, формы и навигация.", "id": 2, "status": "todo", "team_id": 1, "title": "Собрать компоненты интерфейса"}, {"assignee_id": 1, "assignee_name": "Алексей Морозов", "created_at": "2026-12-10 19:20:24", "deadline": "", "description": "Описать маршруты, роли и ответы сервера.", "id": 1, "status": "doing", "team_id": 1, "title": "Спроектировать REST API"}]}, "/orders/3": {"application_count": 0, "applications": [], "budget": 45000, "created_at": "2026-12-10 19:20:24", "deadline": "2027-01-10", "description": "Создать бота с базой ответов, передачей обращения оператору и журналом диалогов. Приложить документацию и сценарии проверки.", "id": 3, "is_member": false, "owner_id": 2, "owner_name": "Мария · Bright Studio", "stack": "Go, Telegram API", "status": "open", "team_id": null, "team_name": null, "title": "Telegram-бот для поддержки клиентов"}, "/orders/2": {"application_count": 0, "applications": [], "budget": 85000, "created_at": "2026-12-10 19:20:24", "deadline": "2027-01-10", "description": "Разработать календарь переговорных комнат, форму бронирования и панель администратора. Предусмотреть проверку пересекающихся бронирований.", "id": 2, "is_member": false, "owner_id": 2, "owner_name": "Мария · Bright Studio", "stack": "TypeScript, Go", "status": "open", "team_id": null, "team_name": null, "title": "Сервис бронирования переговорных"}, "/orders/1": {"application_count": 0, "applications": [], "budget": 120000, "created_at": "2026-12-10 19:20:24", "deadline": "2027-01-10", "description": "Нужен кабинет ученика: список курсов, прогресс обучения и расписание. Результат — работающий адаптивный прототип с исходным кодом и инструкцией по запуску.", "id": 1, "is_member": false, "owner_id": 2, "owner_name": "Мария · Bright Studio", "stack": "React, Go, PostgreSQL", "status": "open", "team_id": null, "team_name": null, "title": "Личный кабинет для онлайн-школы"}, "/events/1": {"created_at": "2026-12-10 19:20:24", "deadline": "2027-01-10", "description": "Создайте инструмент, который делает повседневную работу команды проще. За выходные пройдите путь от идеи до работающего прототипа. Оцениваем пользу, реализацию и презентацию.", "id": 1, "joined": true, "my_team_id": null, "owner_id": 3, "owner_name": "Даниил · Tech Events", "participant_count": 6, "participants": [{"id": 1, "level": "middle", "name": "Алексей Морозов", "specialty": "backend", "stack": "Go, PostgreSQL, Docker", "team_id": null}, {"id": 5, "level": "middle", "name": "София Ким", "specialty": "frontend", "stack": "React, TypeScript, CSS", "team_id": null}, {"id": 6, "level": "junior", "name": "Илья Волков", "specialty": "design", "stack": "Figma, UI/UX", "team_id": null}, {"id": 7, "level": "senior", "name": "Полина Белова", "specialty": "backend", "stack": "Go, Redis, PostgreSQL", "team_id": null}, {"id": 8, "level": "junior", "name": "Марк Соколов", "specialty": "mobile", "stack": "Flutter, Dart", "team_id": null}, {"id": 9, "level": "middle", "name": "Ева Орлова", "specialty": "qa", "stack": "Playwright, Python", "team_id": null}], "status": "registration", "team_count": 0, "team_size": 3, "teams": [], "title": "Build Weekend 2026", "track": "Продуктивность команд"}}, "mine": {"/teams": [1], "/orders": []}}</script>
+<script type="application/json" id="devcrew-demo-data">{"routes": {"/me": {"bio": "Демонстрационный профиль DevCrew. Данные вымышлены.", "email": "dev@devcrew.local", "id": 1, "level": "middle", "name": "Алексей Морозов", "role": "developer", "specialty": "backend", "stack": "Go, PostgreSQL, Docker", "timezone": "UTC+3"}, "/dashboard": {"activity": [], "events": [{"created_at": "2026-12-10 19:29:11", "deadline": "2027-01-10", "description": "Создайте инструмент, который делает повседневную работу команды проще. За выходные пройдите путь от идеи до работающего прототипа. Оцениваем пользу, реализацию и презентацию.", "id": 1, "owner_id": 3, "owner_name": "Даниил · Tech Events", "participant_count": 6, "status": "registration", "team_count": 0, "team_size": 3, "title": "Build Weekend 2026", "track": "Продуктивность команд"}], "orders": [{"application_count": 0, "budget": 45000, "created_at": "2026-12-10 19:29:11", "deadline": "2027-01-10", "description": "Создать бота с базой ответов, передачей обращения оператору и журналом диалогов. Приложить документацию и сценарии проверки.", "id": 3, "owner_id": 2, "owner_name": "Мария · Bright Studio", "result_note": "", "result_url": "", "stack": "Go, Telegram API", "status": "open", "team_id": null, "team_name": null, "title": "Telegram-бот для поддержки клиентов"}, {"application_count": 0, "budget": 85000, "created_at": "2026-12-10 19:29:11", "deadline": "2027-01-10", "description": "Разработать календарь переговорных комнат, форму бронирования и панель администратора. Предусмотреть проверку пересекающихся бронирований.", "id": 2, "owner_id": 2, "owner_name": "Мария · Bright Studio", "result_note": "", "result_url": "", "stack": "TypeScript, Go", "status": "open", "team_id": null, "team_name": null, "title": "Сервис бронирования переговорных"}, {"application_count": 0, "budget": 120000, "created_at": "2026-12-10 19:29:11", "deadline": "2027-01-10", "description": "Нужен кабинет ученика: список курсов, прогресс обучения и расписание. Результат — работающий адаптивный прототип с исходным кодом и инструкцией по запуску.", "id": 1, "owner_id": 2, "owner_name": "Мария · Bright Studio", "result_note": "", "result_url": "", "stack": "React, Go, PostgreSQL", "status": "open", "team_id": null, "team_name": null, "title": "Личный кабинет для онлайн-школы"}], "stats": {"demo_earnings": 0, "done_tasks": 0, "my_teams": 1, "open_events": 1, "open_orders": 3}, "teams": [{"completed_orders": 0, "created_at": "2026-12-10 19:29:11", "description": "Создаём полезные цифровые продукты для малого бизнеса. Ищем людей, которым нравится доводить идеи до релиза.", "done_tasks": 1, "goal": "commercial", "id": 1, "member_count": 3, "name": "Orbit Crew", "open_roles": "QA, DevOps", "owner_id": 1, "owner_name": "Алексей Морозов", "stack": "Go, React, PostgreSQL", "status": "recruiting"}]}, "/teams": [{"completed_orders": 0, "created_at": "2026-12-10 19:29:11", "description": "Разрабатываем мобильное приложение для студенческих сообществ. Учимся, делимся опытом и выпускаем вместе.", "done_tasks": 0, "goal": "pet", "id": 3, "member_count": 1, "name": "Open Campus", "open_roles": "Backend, Design", "owner_id": 8, "owner_name": "Марк Соколов", "stack": "Flutter, Dart, Firebase", "status": "recruiting"}, {"completed_orders": 0, "created_at": "2026-12-10 19:29:11", "description": "Небольшая команда разработки веб-сервисов. Открыты к предложениям о работе и новым проектам.", "done_tasks": 0, "goal": "commercial", "id": 2, "member_count": 3, "name": "Pixel Union", "open_roles": "", "owner_id": 7, "owner_name": "Полина Белова", "stack": "Go, TypeScript, Figma", "status": "available"}, {"completed_orders": 0, "created_at": "2026-12-10 19:29:11", "description": "Создаём полезные цифровые продукты для малого бизнеса. Ищем людей, которым нравится доводить идеи до релиза.", "done_tasks": 1, "goal": "commercial", "id": 1, "member_count": 3, "name": "Orbit Crew", "open_roles": "QA, DevOps", "owner_id": 1, "owner_name": "Алексей Морозов", "stack": "Go, React, PostgreSQL", "status": "recruiting"}], "/orders": [{"application_count": 0, "budget": 45000, "created_at": "2026-12-10 19:29:11", "deadline": "2027-01-10", "description": "Создать бота с базой ответов, передачей обращения оператору и журналом диалогов. Приложить документацию и сценарии проверки.", "id": 3, "owner_id": 2, "owner_name": "Мария · Bright Studio", "result_note": "", "result_url": "", "stack": "Go, Telegram API", "status": "open", "team_id": null, "team_name": null, "title": "Telegram-бот для поддержки клиентов"}, {"application_count": 0, "budget": 85000, "created_at": "2026-12-10 19:29:11", "deadline": "2027-01-10", "description": "Разработать календарь переговорных комнат, форму бронирования и панель администратора. Предусмотреть проверку пересекающихся бронирований.", "id": 2, "owner_id": 2, "owner_name": "Мария · Bright Studio", "result_note": "", "result_url": "", "stack": "TypeScript, Go", "status": "open", "team_id": null, "team_name": null, "title": "Сервис бронирования переговорных"}, {"application_count": 0, "budget": 120000, "created_at": "2026-12-10 19:29:11", "deadline": "2027-01-10", "description": "Нужен кабинет ученика: список курсов, прогресс обучения и расписание. Результат — работающий адаптивный прототип с исходным кодом и инструкцией по запуску.", "id": 1, "owner_id": 2, "owner_name": "Мария · Bright Studio", "result_note": "", "result_url": "", "stack": "React, Go, PostgreSQL", "status": "open", "team_id": null, "team_name": null, "title": "Личный кабинет для онлайн-школы"}], "/events": [{"created_at": "2026-12-10 19:29:11", "deadline": "2027-01-10", "description": "Создайте инструмент, который делает повседневную работу команды проще. За выходные пройдите путь от идеи до работающего прототипа. Оцениваем пользу, реализацию и презентацию.", "id": 1, "owner_id": 3, "owner_name": "Даниил · Tech Events", "participant_count": 6, "status": "registration", "team_count": 0, "team_size": 3, "title": "Build Weekend 2026", "track": "Продуктивность команд"}], "/health": {"demo": true, "payments": "simulation", "status": "ok"}, "/teams/3": {"completed_orders": 0, "created_at": "2026-12-10 19:29:11", "description": "Разрабатываем мобильное приложение для студенческих сообществ. Учимся, делимся опытом и выпускаем вместе.", "done_tasks": 0, "event_results": [], "goal": "pet", "id": 3, "is_member": false, "member_count": 1, "members": [{"done_tasks": 0, "id": 8, "level": "junior", "name": "Марк Соколов", "rating": null, "role": "lead", "specialty": "mobile", "stack": "Flutter, Dart"}], "name": "Open Campus", "open_roles": "Backend, Design", "owner_id": 8, "owner_name": "Марк Соколов", "portfolio": [], "stack": "Flutter, Dart, Firebase", "status": "recruiting"}, "/teams/2": {"completed_orders": 0, "created_at": "2026-12-10 19:29:11", "description": "Небольшая команда разработки веб-сервисов. Открыты к предложениям о работе и новым проектам.", "done_tasks": 0, "event_results": [], "goal": "commercial", "id": 2, "is_member": false, "member_count": 3, "members": [{"done_tasks": 0, "id": 7, "level": "senior", "name": "Полина Белова", "rating": null, "role": "lead", "specialty": "backend", "stack": "Go, Redis, PostgreSQL"}, {"done_tasks": 0, "id": 9, "level": "middle", "name": "Ева Орлова", "rating": null, "role": "qa", "specialty": "qa", "stack": "Playwright, Python"}, {"done_tasks": 0, "id": 10, "level": "junior", "name": "Никита Ли", "rating": null, "role": "fullstack", "specialty": "fullstack", "stack": "React, Node.js"}], "name": "Pixel Union", "open_roles": "", "owner_id": 7, "owner_name": "Полина Белова", "portfolio": [], "stack": "Go, TypeScript, Figma", "status": "available"}, "/teams/1": {"applications": [], "completed_orders": 0, "created_at": "2026-12-10 19:29:11", "description": "Создаём полезные цифровые продукты для малого бизнеса. Ищем людей, которым нравится доводить идеи до релиза.", "done_tasks": 1, "event_results": [], "goal": "commercial", "id": 1, "invitations": [], "is_member": true, "member_count": 3, "members": [{"done_tasks": 0, "id": 1, "level": "middle", "name": "Алексей Морозов", "rating": null, "role": "lead", "specialty": "backend", "stack": "Go, PostgreSQL, Docker"}, {"done_tasks": 0, "id": 5, "level": "middle", "name": "София Ким", "rating": null, "role": "frontend", "specialty": "frontend", "stack": "React, TypeScript, CSS"}, {"done_tasks": 1, "id": 6, "level": "junior", "name": "Илья Волков", "rating": null, "role": "design", "specialty": "design", "stack": "Figma, UI/UX"}], "messages": [{"author_name": "София Ким", "body": "Всем привет! Добавила задачу по компонентам. Давайте начнём с карточки заказа.", "created_at": "2026-12-10 19:29:11", "id": 1, "team_id": 1, "user_id": 5}, {"author_name": "Алексей Морозов", "body": "Отлично, беру API. Сегодня согласуем форматы ответов.", "created_at": "2026-12-10 19:29:11", "id": 2, "team_id": 1, "user_id": 1}], "name": "Orbit Crew", "open_roles": "QA, DevOps", "owner_id": 1, "owner_name": "Алексей Морозов", "portfolio": [], "reviews": [], "stack": "Go, React, PostgreSQL", "status": "recruiting", "tasks": [{"assignee_id": 6, "assignee_name": "Илья Волков", "created_at": "2026-12-10 19:29:11", "deadline": "", "description": "Путь от регистрации до первого заказа.", "id": 3, "status": "done", "team_id": 1, "title": "Подготовить пользовательские сценарии"}, {"assignee_id": 5, "assignee_name": "София Ким", "created_at": "2026-12-10 19:29:11", "deadline": "", "description": "Карточки, формы и навигация.", "id": 2, "status": "todo", "team_id": 1, "title": "Собрать компоненты интерфейса"}, {"assignee_id": 1, "assignee_name": "Алексей Морозов", "created_at": "2026-12-10 19:29:11", "deadline": "", "description": "Описать маршруты, роли и ответы сервера.", "id": 1, "status": "doing", "team_id": 1, "title": "Спроектировать REST API"}]}, "/orders/3": {"application_count": 0, "applications": [], "budget": 45000, "created_at": "2026-12-10 19:29:11", "deadline": "2027-01-10", "description": "Создать бота с базой ответов, передачей обращения оператору и журналом диалогов. Приложить документацию и сценарии проверки.", "id": 3, "is_member": false, "owner_id": 2, "owner_name": "Мария · Bright Studio", "stack": "Go, Telegram API", "status": "open", "team_id": null, "team_name": null, "title": "Telegram-бот для поддержки клиентов"}, "/orders/2": {"application_count": 0, "applications": [], "budget": 85000, "created_at": "2026-12-10 19:29:11", "deadline": "2027-01-10", "description": "Разработать календарь переговорных комнат, форму бронирования и панель администратора. Предусмотреть проверку пересекающихся бронирований.", "id": 2, "is_member": false, "owner_id": 2, "owner_name": "Мария · Bright Studio", "stack": "TypeScript, Go", "status": "open", "team_id": null, "team_name": null, "title": "Сервис бронирования переговорных"}, "/orders/1": {"application_count": 0, "applications": [], "budget": 120000, "created_at": "2026-12-10 19:29:11", "deadline": "2027-01-10", "description": "Нужен кабинет ученика: список курсов, прогресс обучения и расписание. Результат — работающий адаптивный прототип с исходным кодом и инструкцией по запуску.", "id": 1, "is_member": false, "owner_id": 2, "owner_name": "Мария · Bright Studio", "stack": "React, Go, PostgreSQL", "status": "open", "team_id": null, "team_name": null, "title": "Личный кабинет для онлайн-школы"}, "/events/1": {"created_at": "2026-12-10 19:29:11", "deadline": "2027-01-10", "description": "Создайте инструмент, который делает повседневную работу команды проще. За выходные пройдите путь от идеи до работающего прототипа. Оцениваем пользу, реализацию и презентацию.", "id": 1, "joined": true, "my_team_id": null, "owner_id": 3, "owner_name": "Даниил · Tech Events", "participant_count": 6, "participants": [{"id": 1, "level": "middle", "name": "Алексей Морозов", "specialty": "backend", "stack": "Go, PostgreSQL, Docker", "team_id": null}, {"id": 5, "level": "middle", "name": "София Ким", "specialty": "frontend", "stack": "React, TypeScript, CSS", "team_id": null}, {"id": 6, "level": "junior", "name": "Илья Волков", "specialty": "design", "stack": "Figma, UI/UX", "team_id": null}, {"id": 7, "level": "senior", "name": "Полина Белова", "specialty": "backend", "stack": "Go, Redis, PostgreSQL", "team_id": null}, {"id": 8, "level": "junior", "name": "Марк Соколов", "specialty": "mobile", "stack": "Flutter, Dart", "team_id": null}, {"id": 9, "level": "middle", "name": "Ева Орлова", "specialty": "qa", "stack": "Playwright, Python", "team_id": null}], "status": "registration", "team_count": 0, "team_size": 3, "teams": [], "title": "Build Weekend 2026", "track": "Продуктивность команд"}}, "mine": {"/teams": [1], "/orders": []}}</script>
 <script type="module">
 
   const app = document.getElementById("app");
@@ -1779,7 +1813,7 @@ dialog::backdrop {
   new MutationObserver(updatePreview).observe(app, { childList: true });
   updatePreview();
 
-var Jt=Object.defineProperty;var Qt=(e,a)=>()=>(e&&(a=e(e=0)),a);var ea=(e,a)=>{for(var t in a)Jt(e,t,{get:a[t],enumerable:!0})};var Mt={};ea(Mt,{pagesDemoApi:()=>ma});function kt(e,a){let t=new Error(e);throw t.status=a,t}function ma(e,a){a!=="GET"&&kt("Публичная демоверсия доступна для просмотра",405);let[t,n]=e.split("?",2);Object.hasOwn(He.routes,t)||kt("Страница не найдена",404);let o=He.routes[t];if(!n||!Array.isArray(o))return o;let s=new URLSearchParams(n),d=s.get("q")?.trim().toLowerCase(),i=s.get("status"),m=s.get("mine")==="true";return o.filter(u=>i&&u.status!==i||m&&!He.mine[t]?.includes(u.id)?!1:!d||[u.name,u.title,u.stack,u.open_roles].some($=>$?.toLowerCase().includes(d)))}var He,St=Qt(()=>{He=JSON.parse(document.getElementById("devcrew-demo-data").textContent)});var pt=[32,22],ta=pt.reduce((e,a)=>e+a,0),aa=[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]],sa=[1.1,.75,1.24,.66,.86,.98],na=1.25,oa=.95,ut=.7,ht=.14,ia=1-ut-ht,Xe=.06,ft=.27,lt=Xe+ft,dt={light:[[47,47,42],[104,52,47],[197,67,38],[235,108,61],[229,161,114],[137,131,111],[195,187,168]],dark:[[106,108,95],[147,71,62],[218,86,58],[247,141,103],[239,176,122],[163,154,134],[196,186,169]]},_=(e,a,t)=>e+(a-e)*t,re=(e,a=0,t=1)=>Math.min(t,Math.max(a,e)),je=e=>{let a=re(e);return a*a*(3-2*a)};function mt(e){let{left:a,top:t,width:n,height:o}=e.getBoundingClientRect();return{left:a,top:t+window.scrollY,width:n,height:o}}function ra(e,a,t,n,o){let{left:s,top:d,width:i,height:m}=a,u=s+i/2,$=d-t+m*.77;e.save(),e.globalAlpha=n,e.translate(u,$),e.scale(1,.13);let f=i*.34,h=e.createRadialGradient(0,0,0,0,0,f);h.addColorStop(0,o?"rgba(0,0,0,.4)":"rgba(72,43,30,.19)"),h.addColorStop(1,"transparent"),e.fillStyle=h,e.fillRect(-f,-f,f*2,f*2),e.restore()}function ca(e,a,t,n,o,s,d,i,m){e.clearRect(0,0,a,t);let u=m?dt.dark:dt.light,$=m?[55,52,45]:[224,211,190],f=[],h=Math.min(n.width/1100,n.height/260),v=Math.min(n.height/250,h*1.6),g=n.top-s+n.height*.485,k=n.left+n.width/2,q=Math.min(...o.map(({phase:M})=>M));q<.8&&ra(e,n,s,1-je(q/.8),m);let j=0;o.forEach(({bounds:M,phase:E,reveal:C},N)=>{let U=pt[N],P=j;j+=U;let ve=1-C;if(!(ve<=0))for(let J=0;J<U;J++){let S=(P+J)/(ta-1),L=J/(U-1),H=E-L*ut,x=je((H-.025)/.18),T=je((H-ht)/ia),Z=Math.sin(Math.PI*T),me=(28+20*Math.sin(Math.PI*L))*Z,G=(N===0?-30:30)*Z,se=_(.15,-.5,x),y=_(i*.1,N===0?.35:-.46,x),ne=Math.sin(se),B=Math.cos(se),ge=Math.sin(y),xe=Math.cos(y),pe=Math.sin(S*18.2-d*1.55),be=Math.sin(S*31.6+d*1.2),$e=.46+.54*Math.sin(Math.PI*S),_e=N===0?-223:295,ue=_((S-.5)*1010,_e+(L-.5)*U*14,x),Te=_((pe*33+be*9)*$e,42,x),It=_(Math.sin(S*13.5+d)*63,36,x),Ke=_(.45-pe*.53,0,x),We=_(pe*.38,.7,x),Je=_(-.21-be*.34,0,x),Qe=Math.sin(We),et=Math.cos(We),tt=Math.sin(Ke),at=Math.cos(Ke),st=Math.sin(Je),nt=Math.cos(Je),Yt=_(6.6,13.9,x),Nt=_((58+48*Math.abs(pe))*$e,125,x),Ht=_(37,13,x),ze=re(S*7+Math.sin(S*23-d*.65)*.8,0,u.length-1),Bt=u[Math.floor(ze)],Ft=u[Math.ceil(ze)],Vt=Bt.map((K,oe)=>_(_(K,Ft[oe],ze%1),$[oe],T*.72)),Ut=M.width/U,ot=[];for(let K=0;K<8;K++){let oe=K&1,he=K>>1&1,ie=(oe-.5)*Yt,ye=(he-.5)*Nt,we=((K>>2&1)-.5)*Ht,Re=ie*nt-ye*st,qe=ie*st+ye*nt,Ee=Re*at+we*tt+ue,Pe=we*at-Re*tt,Q=qe*et-Pe*Qe+Te,Ce=qe*Qe+Pe*et+It,Zt=Ee*xe-Ce*ge,it=Ee*ge+Ce*xe,Gt=Q*B-it*ne,rt=Q*ne+it*B,ct=1050/(1050-rt),Kt=M.left+(J+oe)*Ut,Wt=M.top-s+he*M.height;ot.push([_(k+Zt*ct*h,Kt,T)+G,_(g+Gt*ct*v,Wt,T)-me,rt*(1-T)])}aa.forEach((K,oe)=>{let he=K.map(Q=>ot[Q]),[ie,ye,we]=he;if((ye[0]-ie[0])*(we[1]-ie[1])-(ye[1]-ie[1])*(we[0]-ie[0])<=0)return;let qe=_(sa[oe]*_(1,.88,S),1,T),Ee=Vt.map(Q=>Math.round(re(Q*qe,0,255))),Pe=he.reduce((Q,Ce)=>Q+Ce[2],0)/4;f.push({points:he,fill:Ee,depth:Pe,opacity:ve,edgeOpacity:_(.56,.34,T)})})}}),f.sort((M,E)=>M.depth-E.depth);for(let{points:M,fill:E,opacity:C,edgeOpacity:N}of f){e.globalAlpha=C,e.beginPath(),e.moveTo(M[0][0],M[0][1]);for(let P=1;P<M.length;P++)e.lineTo(M[P][0],M[P][1]);e.closePath(),e.fillStyle=`rgb(${E.join(",")})`,e.fill();let U=E.map(P=>Math.min(255,P+38));e.strokeStyle=`rgba(${U.join(",")},${N})`,e.lineWidth=.55,e.stroke()}e.globalAlpha=1}var Ie=class extends HTMLElement{connectedCallback(){let a=this.closest("main"),t=a.querySelector(".brand-hero"),n=t.querySelector(".hero-motion"),o=[...a.querySelectorAll("[data-assembly-target]")],s=this.querySelector("canvas"),d=s.getContext("2d");if(!d)return;let i=window.matchMedia("(prefers-reduced-motion: reduce)"),m=document.documentElement,u=new AbortController,{signal:$}=u,f=0,h=0,v=0,g=0,k=0,q=0,j=0,M=0,E,C,N=()=>{let S=s.clientWidth,L=s.clientHeight,H=Math.min(window.devicePixelRatio||1,2);(S!==v||L!==g||H!==k)&&(v=S,g=L,k=H,s.width=Math.round(v*k),s.height=Math.round(g*k),d.setTransform(k,0,0,k,0,0)),E=mt(n);let x=Math.max(0,document.documentElement.scrollHeight-g),T=Math.min(44,E.height*.14,x*.2),Z=o.map(mt),me=Math.max(T+145,Z[0].top-g*.48);C=Z.map((G,se)=>{let y=G.top>Z[0].top+20,ne=y?T+Math.min(65,x*.13):T,B=Math.min(me+(y?g*.3:0),Math.max(ne+140,G.top-g*.48));return{bounds:G,start:ne,end:Math.min(x,B),phase:C?.[se]?.phase,revealTime:C?.[se]?.revealTime??0}}),!i.matches&&x>1&&o.forEach(G=>{G.dataset.assemblyState||="waiting"}),P()},U=S=>{f=0;let L=h?Math.min((S-h)/1e3,.05):0;h=S;let H=window.scrollY,x=1-Math.exp(-L*7.4),T=i.matches,Z=T||C[0].end<=1,me=!1;C.forEach((y,ne)=>{let B=T?0:re((H-y.start)/Math.max(1,y.end-y.start)),ge=y.phase??B,xe=B-ge,pe=re(xe*x,-L/oa,L/na),be=T?B:ge+pe,$e=Math.abs(be-B)>.006;y.phase=$e?be:B;let _e=y.phase===1;y.revealTime=Z?0:re(y.revealTime+(_e?L:-L*2.4),0,lt),me||=$e||(_e?y.revealTime<lt:y.revealTime>0),y.reveal=je((y.revealTime-Xe)/ft);let ue=o[ne];if(Z)ue.dataset.assemblyState&&delete ue.dataset.assemblyState;else{let Te=y.revealTime>=Xe?"open":"waiting";ue.dataset.assemblyState!==Te&&(ue.dataset.assemblyState=Te)}}),j=T?0:_(j,M,x);let G=E.top-H<g&&E.top+E.height>H,se=C.some(({phase:y})=>y>0&&y<1);T||(q+=L*(1-C[0].phase*.92)),ca(d,v,g,E,C,H,q,j,m.dataset.theme==="dark"),!T&&(me||G&&C.some(({phase:y})=>y<1)||se)?P():h=0};function P(){!f&&C&&!document.hidden&&(f=requestAnimationFrame(U))}let ve=new ResizeObserver(N),J=new MutationObserver(P);t.addEventListener("pointermove",S=>{S.pointerType==="mouse"&&(M=re((S.clientX-E.left)/E.width*2-1,-1,1))},{signal:$,passive:!0}),t.addEventListener("pointerleave",()=>{M=0},{signal:$}),window.addEventListener("scroll",P,{signal:$,passive:!0}),window.addEventListener("resize",N,{signal:$}),document.addEventListener("visibilitychange",P,{signal:$}),i.addEventListener("change",P,{signal:$}),[a,n,...o].forEach(S=>ve.observe(S)),J.observe(m,{attributes:!0,attributeFilter:["data-theme"]}),N(),this.cleanup=()=>{u.abort(),ve.disconnect(),J.disconnect(),cancelAnimationFrame(f)}}disconnectedCallback(){this.cleanup?.()}};customElements.define("crew-motion",Ie);var gt=window.matchMedia("(prefers-reduced-motion: reduce)"),bt="cubic-bezier(.22, 1, .36, 1)",ce=[{opacity:0,transform:"translateY(15px)"},{opacity:1,transform:"none"}],la=[{opacity:0,transform:"translateY(22px)",clipPath:"inset(0 -8px 100%)"},{opacity:1,clipPath:"inset(-5px -8px -5px)",offset:.72},{opacity:1,transform:"none",clipPath:"inset(-5px -8px -5px)"}],$t=[{opacity:0,transform:"translateX(-15px)",clipPath:"inset(0 43% 0 0)"},{opacity:1,clipPath:"inset(-5px -6px)",offset:.74},{opacity:1,transform:"none",clipPath:"inset(-5px -6px)"}],Ye=[{opacity:0,transform:"perspective(850px) translateY(16px) rotateX(-16deg) scale(.98)"},{opacity:1,transform:"perspective(850px) translateY(-2px) rotateX(2deg)",offset:.71},{opacity:1,transform:"none"}],da=[{opacity:0,transform:"translateY(-8px) rotate(-8deg) scale(1.17)"},{opacity:1,transform:"translateY(1px) rotate(2deg) scale(.97)",offset:.62},{opacity:1,transform:"none"}];function W(e,a,t,n=0){if(!e||e.contains(document.activeElement))return;let o=e.animate(a,{duration:t,delay:n,easing:bt,fill:"backwards"}),s=()=>o.finish();e.addEventListener("focusin",s,{once:!0});let d=()=>e.removeEventListener("focusin",s);o.finished.then(d,d)}function ee(e,a,{duration:t=420,start:n=0,interval:o=55,limit:s=7}={}){Array.from(e).slice(0,s).forEach((d,i)=>{let m=typeof a=="function"?a(i):a;W(d,m,t,n+i*o)})}function Ne(e){let a=e%2?1:-1;return[{opacity:0,transform:`translate(${a*20}px, 10px) scale(.985)`},{opacity:1,transform:`translateX(${a*-2}px)`,offset:.76},{opacity:1,transform:"none"}]}var vt={orders:{frames:$t,duration:450,interval:60},teams:{frames:Ne,duration:500,interval:62},events:{frames:Ye,duration:560,interval:70}};function yt(e,a,t){let n=t?.path!==e.dataset.path,o=!n&&t?.query!==e.dataset.query;if(gt.matches||!n&&!o)return;if(a==="dashboard"){let d=e.querySelector(".dashboard-content > section:not([data-assembly-target])");W(d?.querySelector(".section-head"),ce,450,180),ee(d?.querySelectorAll(".team-row, .empty, .activity")??[],Ne,{start:245});return}n&&(W(e.querySelector(".page-head .eyebrow"),ce,330),W(e.querySelector(".page-head h1"),la,480,28),W(e.querySelector(".page-head p"),ce,420,100),W(e.querySelector(".head-actions"),Ye,450,105),W(e.querySelector(".detail-meta"),$t,390,130),W(e.querySelector(".filters"),ce,380,110));let s=e.querySelector(".catalog-list");if(s){let{frames:d,duration:i,interval:m}=vt[a];ee(s.children,d,{duration:i,interval:m,start:n?170:0});return}if(a==="profile")W(e.querySelector(".profile-summary > .avatar"),da,540,90),ee(e.querySelectorAll(".profile-summary > :not(.avatar)"),ce,{start:160,interval:48}),ee(e.querySelectorAll("#profile-form > :not(.form-error)"),ce,{start:170,interval:43});else if(n){let d=vt[a]?.frames??ce;ee(e.querySelectorAll(".detail-grid > div > .panel"),d,{start:165,interval:70,limit:3}),ee(e.querySelectorAll(".detail-side > .panel"),Ye,{start:208,interval:70,limit:3}),a==="teams"&&ee(e.querySelectorAll(".member, .kanban-column"),Ne,{start:245,interval:60}),a==="events"&&ee(e.querySelectorAll(".event-team progress"),[{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0)"}],{duration:580,start:310})}}function wt(e,a){if(gt.matches||!e||!a)return;let t=e.getBoundingClientRect(),n=a.left-t.left,o=a.top-t.top;Math.abs(n)<1&&Math.abs(o)<1||e.animate([{transform:`translate(${n}px, ${o}px)`,borderColor:"var(--accent)",zIndex:2},{transform:"none",borderColor:"var(--border)",zIndex:2}],{duration:480,easing:bt})}async function p(e,{method:a="GET",body:t}={}){if(document.getElementById("devcrew-demo-data")){let{pagesDemoApi:s}=await Promise.resolve().then(()=>(St(),Mt));return s(e,a)}let n=await fetch(`/api${e}`,{method:a,credentials:"same-origin",headers:t!==void 0||a!=="GET"?{"Content-Type":"application/json"}:{},body:a==="GET"?void 0:JSON.stringify(t??{})}),o=await n.json();if(!n.ok){let s=new Error(o.error||"Не удалось выполнить запрос");throw s.status=n.status,s}return o}var c=e=>String(e??"").replace(/[&<>"']/g,a=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[a]),te=e=>new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB",maximumFractionDigits:0}).format(e||0),ae=e=>e?new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"short",year:"numeric"}).format(new Date(`${e.slice(0,10)}T12:00:00`)):"Без срока",xt=e=>String(e||"?").split(/\s+/).slice(0,2).map(a=>a[0]).join("").toUpperCase();var D=document.querySelector("#app"),le=document.querySelector("#modal"),l={user:null,demo:!1,page:null,myTeams:[],authMode:"login",routeVersion:0};var r=(e,...a)=>e.reduce((t,n,o)=>t+n+(o<a.length?a[o]:""),""),Le={developer:"Разработчик",client:"Заказчик",organizer:"Организатор",employer:"Работодатель"},De={backend:"Backend",frontend:"Frontend",fullstack:"Fullstack",design:"Дизайн",qa:"QA",devops:"DevOps",mobile:"Mobile",data:"Data"},pa={open:"Открыт набор",in_progress:"В работе",submitted:"На приёмке",completed:"Завершён",registration:"Регистрация",active:"В работе",recruiting:"Ищем участников",available:"Открыты к найму",pending:"На рассмотрении",accepted:"Принята",rejected:"Отклонена"},fe={pet:"Пет-проект",commercial:"Коммерческий проект",hackathon:"Хакатон"},_t={dashboard:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',orders:'<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"/>',teams:'<circle cx="9" cy="8" r="4"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M17 4a4 4 0 0 1 0 8m2 3a6 6 0 0 1 3 5"/>',events:'<path d="m13 2-9 12h7l-1 8 10-12h-8z"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/>',code:'<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',check:'<path d="m5 12 4 4L20 5"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',moon:'<path d="M21 13.16A9 9 0 0 1 10.84 3 9 9 0 1 0 21 13.16Z"/>'},O=e=>r`<svg
+var ta=Object.defineProperty;var aa=(t,a)=>()=>(t&&(a=t(t=0)),a);var sa=(t,a)=>{for(var e in a)ta(t,e,{get:a[e],enumerable:!0})};var Tt={};sa(Tt,{pagesDemoApi:()=>va});function _t(t,a){let e=new Error(t);throw e.status=a,e}function va(t,a){a!=="GET"&&_t("Публичная демоверсия доступна для просмотра",405);let[e,n]=t.split("?",2);Object.hasOwn(et.routes,e)||_t("Страница не найдена",404);let o=et.routes[e];if(!n||!Array.isArray(o))return o;let s=new URLSearchParams(n),l=s.get("q")?.trim().toLowerCase(),i=s.get("status"),p=s.get("mine")==="true";return o.filter(f=>i&&f.status!==i||p&&!et.mine[e]?.includes(f.id)?!1:!l||[f.name,f.title,f.stack,f.open_roles].some($=>$?.toLowerCase().includes(l)))}var et,qt=aa(()=>{et=JSON.parse(document.getElementById("devcrew-demo-data").textContent)});var ht=[32,22],na=ht.reduce((t,a)=>t+a,0),oa=[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]],ia=[1.1,.75,1.24,.66,.86,.98],ra=1.25,ca=.95,ft=.7,vt=.14,la=1-ft-vt,We=.06,gt=.27,mt=We+gt,bt=.22,$t=1.04,pt=bt+$t,ut={light:[[61,58,112],[101,73,179],[174,66,138],[224,110,97],[213,152,98],[91,158,134],[49,114,139]],dark:[[110,108,168],[152,117,225],[212,107,176],[244,139,127],[237,177,123],[124,201,168],[87,161,191]]},k=(t,a,e)=>t+(a-t)*e,ee=(t,a=0,e=1)=>Math.min(e,Math.max(a,t)),fe=t=>{let a=ee(t);return a*a*(3-2*a)};function Ne(t){let{left:a,top:e,width:n,height:o}=t.getBoundingClientRect();return{left:a,top:e+window.scrollY,width:n,height:o}}function da(t,a){let e=document.createElement("canvas");e.width=Math.ceil(a.width),e.height=Math.ceil(a.height);let n=e.getContext("2d",{willReadFrequently:!0});if(!n||!e.width||!e.height)return[];let{fontSize:o,fontWeight:s,fontFamily:l}=getComputedStyle(t),i=parseFloat(o),p=Math.max(2,Math.round(i/12));n.font=`${s} ${o} ${l}`;for(let u of t.children){let m=u.textContent,h=Ne(u),b=n.measureText(m),g=b.fontBoundingBoxAscent??i*.82,y=b.fontBoundingBoxDescent??i*.18,T=h.top-a.top+(h.height+g-y)/2;n.fillText(m,h.left-a.left,T)}let f=n.getImageData(0,0,e.width,e.height).data,$=[];for(let u=0;u<e.height;u+=p)for(let m=0;m<e.width;m+=p){if(f[(u*e.width+m)*4+3]<128)continue;let h=m/a.width;$.push({x:m,y:u,startX:ee(m+(Math.random()-.5)*i*2.4,0,a.width),startY:a.height/2+Math.sin(h*11)*i*.24+(Math.random()-.5)*i*.42,delay:h*.16+Math.random()*.08,size:p+Math.random()*2})}return $}function ma(t,a,e,n,o,s,l){let{left:i,top:p,width:f}=a,$=p-o,u=t.createLinearGradient(i,0,i+f,0);n.forEach((m,h)=>u.addColorStop(h/(n.length-1),m)),t.fillStyle=u,t.globalAlpha=fe(s/.18)*(1-l);for(let m of e){let h=fe((s-m.delay)/.76),b=k(m.startX,m.x,h),g=k(m.startY,m.y,h),y=k(m.size*2.7,m.size*.73,h),T=k(1,m.size*.7,h);t.fillRect(i+b-y/2,$+g-T/2,y,T)}t.globalAlpha=1}function pa(t,a,e,n,o){let{left:s,top:l,width:i,height:p}=a,f=s+i/2,$=l-e+p*.77;t.save(),t.globalAlpha=n,t.translate(f,$),t.scale(1,.13);let u=i*.34,m=t.createRadialGradient(0,0,0,0,0,u);m.addColorStop(0,o?"rgba(0,0,0,.4)":"rgba(72,43,30,.19)"),m.addColorStop(1,"transparent"),t.fillStyle=m,t.fillRect(-u,-u,u*2,u*2),t.restore()}function ua(t,a,e,n,o,s,l,i,p){t.clearRect(0,0,a,e);let f=p?ut.dark:ut.light,$=p?[55,52,45]:[224,211,190],u=[],m=Math.min(n.width/1100,n.height/260),h=Math.min(n.height/250,m*1.6),b=n.top-s+n.height*.485,g=n.left+n.width/2,y=Math.min(...o.map(({phase:x})=>x));y<.8&&pa(t,n,s,1-fe(y/.8),p);let T=0;o.forEach(({bounds:x,phase:U,reveal:Y},q)=>{let E=ht[q],B=T;T+=E;let ae=1-Y;if(!(ae<=0))for(let I=0;I<E;I++){let N=(B+I)/(na-1),$e=I/(E-1),ye=U-$e*ft,_=fe((ye-.025)/.18),K=fe((ye-vt)/la),se=Math.sin(Math.PI*K),Ae=(28+20*Math.sin(Math.PI*$e))*se,Oe=(q===0?-30:30)*se,P=k(.15,-.5,_),C=k(i*.1,q===0?.35:-.46,_),j=Math.sin(P),ne=Math.cos(P),L=Math.sin(C),J=Math.cos(C),F=Math.sin(N*18.2-l*1.55),we=Math.sin(N*31.6+l*1.2),Z=.46+.54*Math.sin(Math.PI*N),Me=q===0?-223:295,me=k((N-.5)*1010,Me+($e-.5)*E*14,_),w=k((F*33+we*9)*Z,42,_),oe=k(Math.sin(N*13.5+l)*63,36,_),ie=k(.45-F*.53,0,_),xe=k(F*.38,.7,_),ze=k(-.21-we*.34,0,_),Re=Math.sin(xe),_e=Math.cos(xe),Te=Math.sin(ie),qe=Math.cos(ie),pe=Math.sin(ze),Ee=Math.cos(ze),Ft=k(6.6,13.9,_),Ht=k((58+48*Math.abs(F))*Z,125,_),Vt=k(37,13,_),Ze=ee(N*7+Math.sin(N*23-l*.65)*.8,0,f.length-1),Ut=f[Math.floor(Ze)],Zt=f[Math.ceil(Ze)],Gt=Ut.map((Q,ue)=>k(k(Q,Zt[ue],Ze%1),$[ue],K*.72)),Wt=x.width/E,rt=[];for(let Q=0;Q<8;Q++){let ue=Q&1,Se=Q>>1&1,he=(ue-.5)*Ft,Pe=(Se-.5)*Ht,Ce=((Q>>2&1)-.5)*Vt,Ge=he*Ee-Pe*pe,Xe=he*pe+Pe*Ee,Ye=Ge*qe+Ce*Te+me,Ie=Ce*qe-Ge*Te,re=Xe*_e-Ie*Re+w,Be=Xe*Re+Ie*_e+oe,Kt=Ye*J-Be*L,ct=Ye*L+Be*J,Jt=re*ne-ct*j,lt=re*j+ct*ne,dt=1050/(1050-lt),Qt=x.left+(I+ue)*Wt,ea=x.top-s+Se*x.height;rt.push([k(g+Kt*dt*m,Qt,K)+Oe,k(b+Jt*dt*h,ea,K)-Ae,lt*(1-K)])}oa.forEach((Q,ue)=>{let Se=Q.map(re=>rt[re]),[he,Pe,Ce]=Se;if((Pe[0]-he[0])*(Ce[1]-he[1])-(Pe[1]-he[1])*(Ce[0]-he[0])<=0)return;let Xe=k(ia[ue]*k(1,.88,N),1,K),Ye=Gt.map(re=>Math.round(ee(re*Xe,0,255))),Ie=Se.reduce((re,Be)=>re+Be[2],0)/4;u.push({points:Se,fill:Ye,depth:Ie,opacity:ae,edgeOpacity:k(.56,.34,K)})})}}),u.sort((x,U)=>x.depth-U.depth);for(let{points:x,fill:U,opacity:Y,edgeOpacity:q}of u){t.globalAlpha=Y,t.beginPath(),t.moveTo(x[0][0],x[0][1]);for(let B=1;B<x.length;B++)t.lineTo(x[B][0],x[B][1]);t.closePath(),t.fillStyle=`rgb(${U.join(",")})`,t.fill();let E=U.map(B=>Math.min(255,B+38));t.strokeStyle=`rgba(${E.join(",")},${q})`,t.lineWidth=.55,t.stroke()}t.globalAlpha=1}var Ke=class extends HTMLElement{connectedCallback(){let a=this.closest("main"),e=a.querySelector(".brand-hero"),n=e.querySelector(".hero-motion"),o=e.querySelector(".hero-tagline"),s=[...a.querySelectorAll("[data-assembly-target]")],l=this.querySelector("canvas"),i=l.getContext("2d");if(!i)return;let p=window.matchMedia("(prefers-reduced-motion: reduce)"),f=document.documentElement,$=new AbortController,{signal:u}=$,m=0,h=0,b=0,g=0,y=0,T=0,x=0,U=0,Y,q,E,B,ae=0,I=[],N=!1,$e=()=>{let P=getComputedStyle(o);B=["violet","pink","coral","teal"].map(C=>P.getPropertyValue(`--caption-${C}`).trim())},ye=()=>{ae=0,I=[],o.toggleAttribute("data-caption-morph",!p.matches),o.style.removeProperty("--caption-reveal")},_=()=>{let P=l.clientWidth,C=l.clientHeight,j=Math.min(window.devicePixelRatio||1,2);(P!==b||C!==g||j!==y)&&(b=P,g=C,y=j,l.width=Math.round(b*y),l.height=Math.round(g*y),i.setTransform(y,0,0,y,0,0)),Y=Ne(n);let ne=E;E=Ne(o),N&&o.hasAttribute("data-caption-morph")&&(!I.length||E.width!==ne?.width||E.height!==ne?.height)&&(I=da(o,E),I.length||o.removeAttribute("data-caption-morph"));let L=Math.max(0,document.documentElement.scrollHeight-g),J=Math.min(44,Y.height*.14,L*.2),F=s.map(Ne),we=Math.max(J+145,F[0].top-g*.48);q=F.map((Z,Me)=>{let me=Z.top>F[0].top+20,w=me?J+Math.min(65,L*.13):J,oe=Math.min(we+(me?g*.3:0),Math.max(w+140,Z.top-g*.48));return{bounds:Z,start:w,end:Math.min(L,oe),phase:q?.[Me]?.phase,revealTime:q?.[Me]?.revealTime??0}}),!p.matches&&L>1&&s.forEach(Z=>{Z.dataset.assemblyState||="waiting"}),se()},K=P=>{m=0;let C=h?Math.min((P-h)/1e3,.05):0;h=P;let j=window.scrollY,ne=1-Math.exp(-C*7.4),L=p.matches,J=L||q[0].end<=1,F=!1;q.forEach((w,oe)=>{let ie=L?0:ee((j-w.start)/Math.max(1,w.end-w.start)),xe=w.phase??ie,ze=ie-xe,Re=ee(ze*ne,-C/ca,C/ra),_e=L?ie:xe+Re,Te=Math.abs(_e-ie)>.006;w.phase=Te?_e:ie;let qe=w.phase===1;w.revealTime=J?0:ee(w.revealTime+(qe?C:-C*2.4),0,mt),F||=Te||(qe?w.revealTime<mt:w.revealTime>0),w.reveal=fe((w.revealTime-We)/gt);let pe=s[oe];if(J)pe.dataset.assemblyState&&delete pe.dataset.assemblyState;else{let Ee=w.revealTime>=We?"open":"waiting";pe.dataset.assemblyState!==Ee&&(pe.dataset.assemblyState=Ee)}}),x=L?0:k(x,U,ne);let we=Y.top-j<g&&Y.top+Y.height>j,Z=q.some(({phase:w})=>w>0&&w<1);L||(T+=C*(1-q[0].phase*.92)),ua(i,b,g,Y,q,j,T,x,f.dataset.theme==="dark");let Me=E.top-j<g&&E.top+E.height>j,me=o.hasAttribute("data-caption-morph")&&Me&&I.length>0;if(me&&!L){ae=Math.min(pt,ae+C);let w=ee((ae-bt)/$t),oe=fe((w-.76)/.24);ae<pt?(ma(i,E,I,B,j,w,oe),o.style.setProperty("--caption-reveal",oe.toFixed(3))):(o.removeAttribute("data-caption-morph"),o.style.removeProperty("--caption-reveal"))}!L&&(me||F||we&&q.some(({phase:w})=>w<1)||Z)?se():h=0};function se(){!m&&q&&!document.hidden&&(m=requestAnimationFrame(K))}let Ae=new ResizeObserver(_),Oe=new MutationObserver(()=>{$e(),se()});e.addEventListener("pointermove",P=>{P.pointerType==="mouse"&&(U=ee((P.clientX-Y.left)/Y.width*2-1,-1,1))},{signal:u,passive:!0}),e.addEventListener("pointerleave",()=>{U=0},{signal:u}),e.addEventListener("click",P=>{P.target.closest('[data-action="replay-brand"]')&&(ye(),_())},{signal:u}),window.addEventListener("scroll",se,{signal:u,passive:!0}),window.addEventListener("resize",_,{signal:u}),document.addEventListener("visibilitychange",se,{signal:u}),p.addEventListener("change",()=>{ye(),_()},{signal:u}),[a,n,o,...s].forEach(P=>Ae.observe(P)),Oe.observe(f,{attributes:!0,attributeFilter:["data-theme"]}),$e(),ye(),_(),Promise.resolve(document.fonts?.ready).then(()=>{u.aborted||(N=!0,_())}),this.cleanup=()=>{$.abort(),Ae.disconnect(),Oe.disconnect(),cancelAnimationFrame(m)}}disconnectedCallback(){this.cleanup?.()}};customElements.define("crew-motion",Ke);var wt=window.matchMedia("(prefers-reduced-motion: reduce)"),Mt="cubic-bezier(.22, 1, .36, 1)",ve=[{opacity:0,transform:"translateY(15px)"},{opacity:1,transform:"none"}],ha=[{opacity:0,transform:"translateY(22px)",clipPath:"inset(0 -8px 100%)"},{opacity:1,clipPath:"inset(-5px -8px -5px)",offset:.72},{opacity:1,transform:"none",clipPath:"inset(-5px -8px -5px)"}],St=[{opacity:0,transform:"translateX(-15px)",clipPath:"inset(0 43% 0 0)"},{opacity:1,clipPath:"inset(-5px -6px)",offset:.74},{opacity:1,transform:"none",clipPath:"inset(-5px -6px)"}],Je=[{opacity:0,transform:"perspective(850px) translateY(16px) rotateX(-16deg) scale(.98)"},{opacity:1,transform:"perspective(850px) translateY(-2px) rotateX(2deg)",offset:.71},{opacity:1,transform:"none"}],fa=[{opacity:0,transform:"translateY(-8px) rotate(-8deg) scale(1.17)"},{opacity:1,transform:"translateY(1px) rotate(2deg) scale(.97)",offset:.62},{opacity:1,transform:"none"}];function te(t,a,e,n=0){if(!t||t.contains(document.activeElement))return;let o=t.animate(a,{duration:e,delay:n,easing:Mt,fill:"backwards"}),s=()=>o.finish();t.addEventListener("focusin",s,{once:!0});let l=()=>t.removeEventListener("focusin",s);o.finished.then(l,l)}function ce(t,a,{duration:e=420,start:n=0,interval:o=55,limit:s=7}={}){Array.from(t).slice(0,s).forEach((l,i)=>{let p=typeof a=="function"?a(i):a;te(l,p,e,n+i*o)})}function Qe(t){let a=t%2?1:-1;return[{opacity:0,transform:`translate(${a*20}px, 10px) scale(.985)`},{opacity:1,transform:`translateX(${a*-2}px)`,offset:.76},{opacity:1,transform:"none"}]}var yt={orders:{frames:St,duration:450,interval:60},teams:{frames:Qe,duration:500,interval:62},events:{frames:Je,duration:560,interval:70}};function kt(t,a,e){let n=e?.path!==t.dataset.path,o=!n&&e?.query!==t.dataset.query;if(wt.matches||!n&&!o)return;if(a==="dashboard"){let l=t.querySelector(".dashboard-content > section:not([data-assembly-target])");te(l?.querySelector(".section-head"),ve,450,180),ce(l?.querySelectorAll(".team-row, .empty, .activity")??[],Qe,{start:245});return}n&&(te(t.querySelector(".page-head .eyebrow"),ve,330),te(t.querySelector(".page-head h1"),ha,480,28),te(t.querySelector(".page-head p"),ve,420,100),te(t.querySelector(".head-actions"),Je,450,105),te(t.querySelector(".detail-meta"),St,390,130),te(t.querySelector(".filters"),ve,380,110));let s=t.querySelector(".catalog-list");if(s){let{frames:l,duration:i,interval:p}=yt[a];ce(s.children,l,{duration:i,interval:p,start:n?170:0});return}if(a==="profile")te(t.querySelector(".profile-summary > .avatar"),fa,540,90),ce(t.querySelectorAll(".profile-summary > :not(.avatar)"),ve,{start:160,interval:48}),ce(t.querySelectorAll("#profile-form > :not(.form-error)"),ve,{start:170,interval:43});else if(n){let l=yt[a]?.frames??ve;ce(t.querySelectorAll(".detail-grid > div > .panel"),l,{start:165,interval:70,limit:3}),ce(t.querySelectorAll(".detail-side > .panel"),Je,{start:208,interval:70,limit:3}),a==="teams"&&ce(t.querySelectorAll(".member, .kanban-column"),Qe,{start:245,interval:60}),a==="events"&&ce(t.querySelectorAll(".event-team progress"),[{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0)"}],{duration:580,start:310})}}function xt(t,a){if(wt.matches||!t||!a)return;let e=t.getBoundingClientRect(),n=a.left-e.left,o=a.top-e.top;Math.abs(n)<1&&Math.abs(o)<1||t.animate([{transform:`translate(${n}px, ${o}px)`,borderColor:"var(--accent)",zIndex:2},{transform:"none",borderColor:"var(--border)",zIndex:2}],{duration:480,easing:Mt})}async function v(t,{method:a="GET",body:e}={}){if(document.getElementById("devcrew-demo-data")){let{pagesDemoApi:s}=await Promise.resolve().then(()=>(qt(),Tt));return s(t,a)}let n=await fetch(`/api${t}`,{method:a,credentials:"same-origin",headers:e!==void 0||a!=="GET"?{"Content-Type":"application/json"}:{},body:a==="GET"?void 0:JSON.stringify(e??{})}),o=await n.json();if(!n.ok){let s=new Error(o.error||"Не удалось выполнить запрос");throw s.status=n.status,s}return o}var c=t=>String(t??"").replace(/[&<>"']/g,a=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[a]),le=t=>new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB",maximumFractionDigits:0}).format(t||0),de=t=>t?new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"short",year:"numeric"}).format(new Date(`${t.slice(0,10)}T12:00:00`)):"Без срока",Et=t=>String(t||"?").split(/\s+/).slice(0,2).map(a=>a[0]).join("").toUpperCase();var D=document.querySelector("#app"),ge=document.querySelector("#modal"),d={user:null,demo:!1,page:null,myTeams:[],authMode:"login",routeVersion:0};var r=(t,...a)=>t.reduce((e,n,o)=>e+n+(o<a.length?a[o]:""),""),Fe={developer:"Разработчик",client:"Заказчик",organizer:"Организатор",employer:"Работодатель"},He={backend:"Backend",frontend:"Frontend",fullstack:"Fullstack",design:"Дизайн",qa:"QA",devops:"DevOps",mobile:"Mobile",data:"Data"},ga={open:"Открыт набор",in_progress:"В работе",submitted:"На приёмке",completed:"Завершён",registration:"Регистрация",active:"В работе",recruiting:"Ищем участников",available:"Открыты к найму",pending:"На рассмотрении",accepted:"Принята",rejected:"Отклонена"},ke={pet:"Пет-проект",commercial:"Коммерческий проект",hackathon:"Хакатон"},Pt={dashboard:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',orders:'<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"/>',teams:'<circle cx="9" cy="8" r="4"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M17 4a4 4 0 0 1 0 8m2 3a6 6 0 0 1 3 5"/>',events:'<path d="m13 2-9 12h7l-1 8 10-12h-8z"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/>',code:'<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',check:'<path d="m5 12 4 4L20 5"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',moon:'<path d="M21 13.16A9 9 0 0 1 10.84 3 9 9 0 1 0 21 13.16Z"/>'},A=t=>r`<svg
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -1788,126 +1822,129 @@ var Jt=Object.defineProperty;var Qt=(e,a)=>()=>(e&&(a=e(e=0)),a);var ea=(e,a)=>{
     stroke-linejoin="round"
     aria-hidden="true"
   >
-    ${_t[e]||_t.code}
-  </svg>`,ua=()=>r`<a class="brand" href="#/dashboard" aria-label="DevCrew, главная">
+    ${Pt[t]||Pt.code}
+  </svg>`,ba=()=>r`<a class="brand" href="#/dashboard" aria-label="DevCrew, главная">
     DevCrew<span aria-hidden="true">.</span>
-  </a>`,Be=()=>r`<h1 class="brand-stage" aria-label="DevCrew">
+  </a>`,tt=()=>r`<h1 class="brand-stage" aria-label="DevCrew">
     <button type="button" class="brand-motion is-playing" data-action="replay-brand"
       aria-label="DevCrew. Повторить анимацию логотипа">
       <span class="brand-gate left" aria-hidden="true"></span>
       <span class="brand-gate right" aria-hidden="true"></span>
       <span class="brand-flash" aria-hidden="true"></span>
       <span class="brand-letters" aria-hidden="true">
-        ${[..."DevCrew"].map(e=>r`<span class="brand-letter"><b>${e}</b></span>`).join("")}<span class="brand-period"><b>.</b></span>
+        ${[..."DevCrew"].map(t=>r`<span class="brand-letter"><b>${t}</b></span>`).join("")}<span class="brand-period"><b>.</b></span>
       </span>
     </button>
-  </h1>`,F=e=>r`<span class="badge ${c(e)}"
-    >${c(pa[e]||e)}</span
-  >`,de=e=>r`<div class="tags">
-    ${String(e||"").split(",").map(a=>a.trim()).filter(Boolean).slice(0,8).map(a=>r`<span>${c(a)}</span>`).join("")}
-  </div>`,Oe=(e,a=!1)=>r`<span class="avatar ${a?"small":""}"
-    >${c(xt(e))}</span
-  >`,I=(e,a="")=>r`<div class="empty">
-    ${O("code")}
-    <p>${c(e)}</p>
+  </h1>`,G=t=>r`<span class="badge ${c(t)}"
+    >${c(ga[t]||t)}</span
+  >`,be=t=>r`<div class="tags">
+    ${String(t||"").split(",").map(a=>a.trim()).filter(Boolean).slice(0,8).map(a=>r`<span>${c(a)}</span>`).join("")}
+  </div>`,Ve=(t,a=!1)=>r`<span class="avatar ${a?"small":""}"
+    >${c(Et(t))}</span
+  >`,H=(t,a="")=>r`<div class="empty">
+    ${A("code")}
+    <p>${c(t)}</p>
     ${a}
-  </div>`,b=(e,a,t="",n="primary")=>r`<button class="btn ${n}" data-action="${a}" ${t}>
-    ${e}
-  </button>`,w=(e,a,{type:t="text",value:n="",required:o=!0,placeholder:s="",min:d,max:i,maxlength:m=300}={})=>r`<label
-    >${e}<input
+  </div>`,M=(t,a,e="",n="primary")=>r`<button class="btn ${n}" data-action="${a}" ${e}>
+    ${t}
+  </button>`,S=(t,a,{type:e="text",value:n="",required:o=!0,placeholder:s="",min:l,max:i,maxlength:p=300}={})=>r`<label
+    >${t}<input
       name="${a}"
-      type="${t}"
+      type="${e}"
       value="${c(n)}"
       placeholder="${c(s)}"
       ${o?"required":""}
-      ${d!==void 0?`min="${d}"`:""}
+      ${l!==void 0?`min="${l}"`:""}
       ${i!==void 0?`max="${i}"`:""}
-      maxlength="${m}"
-  /></label>`,A=(e,a,t="",n=!0,o=3e3)=>r`<label
-    >${e}<textarea
+      maxlength="${p}"
+  /></label>`,O=(t,a,e="",n=!0,o=3e3)=>r`<label
+    >${t}<textarea
       name="${a}"
       rows="4"
       maxlength="${o}"
       ${n?"required":""}
     >
-${c(t)}</textarea
+${c(e)}</textarea
     >
-  </label>`,z=(e,a,t,n="")=>r`<label
-    >${e}<select name="${a}">
-      ${Object.entries(t).map(([o,s])=>r`<option
+  </label>`,z=(t,a,e,n="")=>r`<label
+    >${t}<select name="${a}">
+      ${Object.entries(e).map(([o,s])=>r`<option
               value="${c(o)}"
               ${String(n)===o?"selected":""}
             >
               ${c(s)}
             </option>`).join("")}
     </select></label
-  >`,ke=e=>{try{let a=new URL(e);return["https:","http:"].includes(a.protocol)?r`<a
+  >`,Le=t=>{try{let a=new URL(t);return["https:","http:"].includes(a.protocol)?r`<a
       class="text-link"
-      href="${c(e)}"
+      href="${c(t)}"
       target="_blank"
       rel="noopener noreferrer"
       >Открыть результат</a
-    >`:""}catch{return""}},Ae=()=>{let e=new Date;return`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,"0")}-${String(e.getDate()).padStart(2,"0")}`},Fe=()=>{let e=new Date;return e.setDate(e.getDate()+30),`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,"0")}-${String(e.getDate()).padStart(2,"0")}`},Tt;function Y(e){let a=document.querySelector("#toast");a.textContent=e,a.classList.add("show"),clearTimeout(Tt),Tt=setTimeout(()=>a.classList.remove("show"),4500)}var ha=[["dashboard","Обзор"],["orders","Мини-заказы"],["teams","Команды"],["events","Хакатоны"],["profile","Профиль"]];function Ve(e){let a=e.closest(".site-nav").getBoundingClientRect(),{left:t,right:n,top:o,height:s}=e.getBoundingClientRect();return{left:t-a.left,right:n-a.left,top:o-a.top,height:s}}function qt(e,a){let t=Ve(e),n=t.left-a.left,o=t.right-a.right;if(Math.abs(n)<1&&Math.abs(o)<1&&Math.abs(t.top-a.top)<1)return;let s=n+o>=0,d=m=>m*m*(3-2*m),i=Array.from({length:17},(m,u)=>{let $=u/16,f=d(Math.min($/.79,1)),h=d(Math.max(($-.21)/.79,0)),v=d($),g=a.left+n*(s?h:f),k=a.right+o*(s?f:h),q=Math.sin(Math.PI*$)*2;return{left:`${g-t.left}px`,width:`${k-g}px`,top:`${(a.top-t.top)*(1-v)+q}px`,height:`${a.height+(t.height-a.height)*v-q*2}px`}});return e.animate(i,{duration:640})}function Et(e,a){let t=e.parentElement.querySelector(".nav-icon"),n=()=>{t.classList.remove("is-waiting"),t.classList.add("is-illuminating")};a?(t.classList.remove("is-illuminating"),t.classList.add("is-waiting"),a.finished.then(n,()=>t.classList.remove("is-waiting"))):n()}function fa(e){let a=e.parentElement,t=a.parentElement,n,o=!1;t.addEventListener("pointerdown",i=>{if(!i.isPrimary||i.button!==0||(o=!1,i.altKey||i.ctrlKey||i.metaKey||i.shiftKey))return;let m=i.target.closest(".nav-item"),u=e.getBoundingClientRect(),$=i.clientX>=u.left&&i.clientX<=u.right&&i.clientY>=u.top&&i.clientY<=u.bottom;if(!m||!$&&m!==a)return;let f=[...t.querySelectorAll(".nav-item")].map(v=>{let{left:g,right:k,top:q,width:j}=v.getBoundingClientRect();return{link:v,left:g,right:k,top:q,width:j,center:(g+k)/2}}),h=f.find(({link:v})=>v===a);f.some(({top:v})=>Math.abs(v-h.top)>2)||(n={id:i.pointerId,x:i.clientX,y:i.clientY,lastX:i.clientX,direction:0,origin:h,slots:f,min:Math.min(...f.map(({left:v})=>v)),max:Math.max(...f.map(({right:v})=>v))-h.width,left:u.left,moving:!1},m.setPointerCapture(i.pointerId))});function s(i){if(i.pointerId!==n?.id)return;let m=i.clientX-n.x;if(!n.moving){if(Math.abs(m)<7||Math.abs(m)<=Math.abs(i.clientY-n.y))return;n.moving=!0,t.classList.add("is-dragging"),e.getAnimations().forEach($=>$.cancel()),a.querySelector(".nav-icon").classList.remove("is-illuminating")}i.clientX!==n.lastX&&(n.direction=Math.sign(i.clientX-n.lastX),n.lastX=i.clientX);let u=Math.min(n.max,Math.max(n.min,n.left+m));e.style.left=`${u-n.origin.left}px`}function d(i){if(i.pointerId!==n?.id)return;let m=i.type==="pointerup";m&&s(i);let{slots:u,moving:$,direction:f}=n;if(n=null,!$)return;if(o=!0,m){let v=i.clientX,g=u.reduce((k,q)=>{let j=Math.abs(q.center-v)-Math.abs(k.center-v);return Math.abs(j)<=1?f*(q.center-k.center)>0?q:k:j<0?q:k});if(g.link!==a){location.hash=g.link.hash;return}}let h=Ve(e);e.style.removeProperty("left"),matchMedia("(prefers-reduced-motion: no-preference)").matches&&Et(e,qt(e,h)),t.classList.remove("is-dragging")}t.addEventListener("pointermove",s),t.addEventListener("pointerup",d),t.addEventListener("pointercancel",d),t.addEventListener("lostpointercapture",d),t.addEventListener("dragstart",i=>{n&&i.preventDefault()}),t.addEventListener("click",i=>{!o||!i.detail&&!i.pointerType||(o=!1,i.preventDefault())},!0)}function Ue(e,a="dashboard"){let t=D.querySelector(".nav-highlight"),n=t?Ve(t):null,o=t?.parentElement,s=o&&o.hash!==`#/${a}`,d=matchMedia("(prefers-reduced-motion: no-preference)").matches,i;if(s&&d&&matchMedia("(max-width: 680px)").matches){let{color:h,transform:v,filter:g}=getComputedStyle(o.querySelector(".nav-icon"));i={color:h,transform:v,filter:g}}let m=document.activeElement?.closest(".nav-item:focus-visible"),u=document.documentElement.dataset.theme==="dark",$=navigator.userAgentData?.brands.some(({brand:h})=>h==="Chromium");D.innerHTML=r`<div class="workspace">
+    >`:""}catch{return""}},Ue=()=>{let t=new Date;return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`},at=()=>{let t=new Date;return t.setDate(t.getDate()+30),`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`},Ct;function V(t){let a=document.querySelector("#toast");a.textContent=t,a.classList.add("show"),clearTimeout(Ct),Ct=setTimeout(()=>a.classList.remove("show"),4500)}var $a=[["dashboard","Обзор"],["orders","Мини-заказы"],["teams","Команды"],["events","Хакатоны"],["profile","Профиль"]];function st(t){let a=t.closest(".site-nav").getBoundingClientRect(),{left:e,right:n,top:o,height:s}=t.getBoundingClientRect();return{left:e-a.left,right:n-a.left,top:o-a.top,height:s}}function Lt(t,a){let e=st(t),n=e.left-a.left,o=e.right-a.right;if(Math.abs(n)<1&&Math.abs(o)<1&&Math.abs(e.top-a.top)<1)return;let s=n+o>=0,l=p=>p*p*(3-2*p),i=Array.from({length:17},(p,f)=>{let $=f/16,u=l(Math.min($/.79,1)),m=l(Math.max(($-.21)/.79,0)),h=l($),b=a.left+n*(s?m:u),g=a.right+o*(s?u:m),y=Math.sin(Math.PI*$)*2;return{left:`${b-e.left}px`,width:`${g-b}px`,top:`${(a.top-e.top)*(1-h)+y}px`,height:`${a.height+(e.height-a.height)*h-y*2}px`}});return t.animate(i,{duration:640})}function jt(t,a){let e=t.parentElement.querySelector(".nav-icon"),n=()=>{e.classList.remove("is-waiting"),e.classList.add("is-illuminating")};a?(e.classList.remove("is-illuminating"),e.classList.add("is-waiting"),a.finished.then(n,()=>e.classList.remove("is-waiting"))):n()}function ya(t){let a=t.parentElement,e=a.parentElement,n,o=!1;e.addEventListener("pointerdown",i=>{if(!i.isPrimary||i.button!==0||(o=!1,i.altKey||i.ctrlKey||i.metaKey||i.shiftKey))return;let p=i.target.closest(".nav-item"),f=t.getBoundingClientRect(),$=i.clientX>=f.left&&i.clientX<=f.right&&i.clientY>=f.top&&i.clientY<=f.bottom;if(!p||!$&&p!==a)return;let u=[...e.querySelectorAll(".nav-item")].map(h=>{let{left:b,right:g,top:y,width:T}=h.getBoundingClientRect();return{link:h,left:b,right:g,top:y,width:T,center:(b+g)/2}}),m=u.find(({link:h})=>h===a);u.some(({top:h})=>Math.abs(h-m.top)>2)||(n={id:i.pointerId,x:i.clientX,y:i.clientY,lastX:i.clientX,direction:0,origin:m,slots:u,min:Math.min(...u.map(({left:h})=>h)),max:Math.max(...u.map(({right:h})=>h))-m.width,left:f.left,moving:!1},p.setPointerCapture(i.pointerId))});function s(i){if(i.pointerId!==n?.id)return;let p=i.clientX-n.x;if(!n.moving){if(Math.abs(p)<7||Math.abs(p)<=Math.abs(i.clientY-n.y))return;n.moving=!0,e.classList.add("is-dragging"),t.getAnimations().forEach($=>$.cancel()),a.querySelector(".nav-icon").classList.remove("is-illuminating")}i.clientX!==n.lastX&&(n.direction=Math.sign(i.clientX-n.lastX),n.lastX=i.clientX);let f=Math.min(n.max,Math.max(n.min,n.left+p));t.style.left=`${f-n.origin.left}px`}function l(i){if(i.pointerId!==n?.id)return;let p=i.type==="pointerup";p&&s(i);let{slots:f,moving:$,direction:u}=n;if(n=null,!$)return;if(o=!0,p){let h=i.clientX,b=f.reduce((g,y)=>{let T=Math.abs(y.center-h)-Math.abs(g.center-h);return Math.abs(T)<=1?u*(y.center-g.center)>0?y:g:T<0?y:g});if(b.link!==a){location.hash=b.link.hash;return}}let m=st(t);t.style.removeProperty("left"),matchMedia("(prefers-reduced-motion: no-preference)").matches&&jt(t,Lt(t,m)),e.classList.remove("is-dragging")}e.addEventListener("pointermove",s),e.addEventListener("pointerup",l),e.addEventListener("pointercancel",l),e.addEventListener("lostpointercapture",l),e.addEventListener("dragstart",i=>{n&&i.preventDefault()}),e.addEventListener("click",i=>{!o||!i.detail&&!i.pointerType||(o=!1,i.preventDefault())},!0)}function nt(t,a="dashboard"){let e=D.querySelector(".nav-highlight"),n=e?st(e):null,o=e?.parentElement,s=o&&o.hash!==`#/${a}`,l=matchMedia("(prefers-reduced-motion: no-preference)").matches,i;if(s&&l&&matchMedia("(max-width: 680px)").matches){let{color:m,transform:h,filter:b}=getComputedStyle(o.querySelector(".nav-icon"));i={color:m,transform:h,filter:b}}let p=document.activeElement?.closest(".nav-item:focus-visible"),f=document.documentElement.dataset.theme==="dark",$=navigator.userAgentData?.brands.some(({brand:m})=>m==="Chromium");D.innerHTML=r`<div class="workspace">
     <header class="topbar"${$?" data-backdrop-refraction":""}>
-      ${ua()}
+      ${ba()}
       <nav class="site-nav" aria-label="Основная навигация">
-        ${ha.map(([h,v])=>r`<a
-          href="#/${h}" class="nav-item" aria-label="${v}"
-          ${a===h?'aria-current="page"':""}
+        ${$a.map(([m,h])=>r`<a
+          href="#/${m}" class="nav-item" aria-label="${h}"
+          ${a===m?'aria-current="page"':""}
         >
-          ${a===h?'<span class="nav-highlight glass-surface" aria-hidden="true"></span>':""}
-          <span class="nav-icon">${O(h)}</span>
-          <span class="nav-label">${v}</span>
+          ${a===m?'<span class="nav-highlight glass-surface" aria-hidden="true"></span>':""}
+          <span class="nav-icon">${A(m)}</span>
+          <span class="nav-label">${h}</span>
         </a>`).join("")}
       </nav>
       <div class="header-actions">
         <button type="button" class="theme-switch" data-action="theme"
-          role="switch" aria-label="Тёмная тема" aria-checked="${u}">
+          role="switch" aria-label="Тёмная тема" aria-checked="${f}">
           <span class="theme-track glass-surface" aria-hidden="true">
             <span class="theme-thumb glass-surface"></span>
-            <span class="theme-sun">${O("sun")}</span>
-            <span class="theme-moon">${O("moon")}</span>
+            <span class="theme-sun">${A("sun")}</span>
+            <span class="theme-moon">${A("moon")}</span>
           </span>
         </button>
         <button type="button" class="sign-out" data-action="logout">Выйти</button>
       </div>
     </header>
-    <main id="main" tabindex="-1">${e}</main>
-  </div>`;let f=D.querySelector(".nav-highlight");if(f&&n&&d){let h=qt(f,n);if(i){let g=[...D.querySelectorAll(".nav-item")].find(M=>M.hash===o.hash).querySelector(".nav-icon"),{color:k,transform:q,filter:j}=getComputedStyle(g);g.animate([i,{color:k,transform:q,filter:j}],{duration:250,easing:"cubic-bezier(.22, 1, .36, 1)"})}(s||o.querySelector(".nav-icon.is-waiting"))&&Et(f,h)}f&&fa(f),m&&[...D.querySelector(".site-nav").querySelectorAll(".nav-item")].find(g=>g.hash===m.hash)?.focus({preventScroll:!0})}function V(e,a,t,n=""){return r`<div class="page-head">
+    <main id="main" tabindex="-1">${t}</main>
+  </div>`;let u=D.querySelector(".nav-highlight");if(u&&n&&l){let m=Lt(u,n);if(i){let b=[...D.querySelectorAll(".nav-item")].find(x=>x.hash===o.hash).querySelector(".nav-icon"),{color:g,transform:y,filter:T}=getComputedStyle(b);b.animate([i,{color:g,transform:y,filter:T}],{duration:250,easing:"cubic-bezier(.22, 1, .36, 1)"})}(s||o.querySelector(".nav-icon.is-waiting"))&&jt(u,m)}u&&ya(u),p&&[...D.querySelector(".site-nav").querySelectorAll(".nav-item")].find(b=>b.hash===p.hash)?.focus({preventScroll:!0})}function W(t,a,e,n=""){return r`<div class="page-head">
     <div>
-      ${e?r`<div class="eyebrow">${e}</div>`:""}
+      ${t?r`<div class="eyebrow">${t}</div>`:""}
       <h1>${a}</h1>
-      ${t?r`<p>${t}</p>`:""}
+      ${e?r`<p>${e}</p>`:""}
     </div>
     <div class="head-actions">${n}</div>
-  </div>`}function Ze(e){return r`<a class="entry order-entry" href="#/orders/${e.id}">
+  </div>`}function ot(t){return r`<a class="entry order-entry" href="#/orders/${t.id}">
     <div class="entry-copy">
-      <h3>${c(e.title)}</h3>
-      <p class="clamp">${c(e.description)}</p>
-      ${de(e.stack)}
+      <h3>${c(t.title)}</h3>
+      <p class="clamp">${c(t.description)}</p>
+      ${be(t.stack)}
     </div>
-    <div class="entry-meta">${F(e.status)}<span>До ${ae(e.deadline)}</span></div>
-  </a>`}function Pt(e){return r`<a class="entry" href="#/teams/${e.id}">
+    <div class="entry-meta">${G(t.status)}<span>До ${de(t.deadline)}</span></div>
+  </a>`}function Dt(t){return r`<a class="entry" href="#/teams/${t.id}">
     <div class="entry-copy">
-      <h3>${c(e.name)}</h3>
-      <p class="clamp">${c(e.description)}</p>
-      ${de(e.stack)}
+      <h3>${c(t.name)}</h3>
+      <p class="clamp">${c(t.description)}</p>
+      ${be(t.stack)}
     </div>
-    <div class="entry-meta">${F(e.status)}<span>${e.member_count} участн. · ${c(fe[e.goal])}</span></div>
-  </a>`}function Ge(e){return r`<a class="entry event-entry" href="#/events/${e.id}">
+    <div class="entry-meta">${G(t.status)}<span>${t.member_count} участн. · ${c(ke[t.goal])}</span></div>
+  </a>`}function it(t){return r`<a class="entry event-entry" href="#/events/${t.id}">
     <div class="entry-copy">
-      <span class="entry-track">${c(e.track)}</span>
-      <h3>${c(e.title)}</h3>
-      <p class="clamp">${c(e.description)}</p>
+      <span class="entry-track">${c(t.track)}</span>
+      <h3>${c(t.title)}</h3>
+      <p class="clamp">${c(t.description)}</p>
     </div>
     <div class="entry-meta">
-      ${F(e.status)}
-      <span>До ${ae(e.deadline)}</span>
-      <span>${e.participant_count} участн. · До ${e.team_size} в команде</span>
+      ${G(t.status)}
+      <span>До ${de(t.deadline)}</span>
+      <span>${t.participant_count} участн. · До ${t.team_size} в команде</span>
     </div>
-  </a>`}async function jt(){let e=await p("/dashboard"),a=l.user.role==="organizer"?b("Создать хакатон","new-event"):["client","employer"].includes(l.user.role)?b("Разместить заказ","new-order"):b("Создать команду","new-team");return r`<section class="brand-hero">
-        ${Be()}
+  </a>`}async function Ot(){let t=await v("/dashboard"),a=d.user.role==="organizer"?M("Создать хакатон","new-event"):["client","employer"].includes(d.user.role)?M("Разместить заказ","new-order"):M("Создать команду","new-team");return r`<section class="brand-hero">
+        ${tt()}
         <div class="hero-motion" aria-hidden="true"></div>
+        <p class="hero-tagline">
+          <span>Ищите проекты.</span> <span>Собирайте команды.</span>
+        </p>
         <button class="crew-mascot is-playing mascot-timed" type="button"
           data-action="replay-mascot" aria-label="Повторить анимацию маскота">
           <span class="mascot-frame" aria-hidden="true"></span>
@@ -1925,7 +1962,7 @@ ${c(t)}</textarea
             <a href="#/orders">Все заказы</a>
           </div>
           <div class="entry-list">
-            ${e.orders.map(Ze).join("")||I("Пока нет открытых заказов")}
+            ${t.orders.map(ot).join("")||H("Пока нет открытых заказов")}
           </div>
         </section>
         <section class="dashboard-event" data-assembly-target>
@@ -1933,7 +1970,7 @@ ${c(t)}</textarea
             <h2>Ближайший хакатон</h2>
             <a href="#/events">Все события</a>
           </div>
-          ${e.events.length?Ge(e.events[0]):I("Новых хакатонов пока нет")}
+          ${t.events.length?it(t.events[0]):H("Новых хакатонов пока нет")}
         </section>
         <section>
           <div class="section-head">
@@ -1941,37 +1978,37 @@ ${c(t)}</textarea
             <a href="#/teams?mine=true">Открыть все</a>
           </div>
           <div class="entry-list team-list">
-            ${e.teams.length?e.teams.map(t=>r`<a class="team-row" href="#/teams/${t.id}"
+            ${t.teams.length?t.teams.map(e=>r`<a class="team-row" href="#/teams/${e.id}"
                         ><div>
-                          <strong>${c(t.name)}</strong
+                          <strong>${c(e.name)}</strong
                           ><small
-                            >${t.member_count} участн. ·
-                            ${c(fe[t.goal])}</small
+                            >${e.member_count} участн. ·
+                            ${c(ke[e.goal])}</small
                           >
                         </div>
-                        ${F(t.status)}</a
-                      >`).join(""):I("Здесь появятся ваши команды",r`<a class="text-link" href="#/teams">Найти команду</a>`)}
+                        ${G(e.status)}</a
+                      >`).join(""):H("Здесь появятся ваши команды",r`<a class="text-link" href="#/teams">Найти команду</a>`)}
           </div>
-          ${e.activity.length?r`<div class="panel activity">
+          ${t.activity.length?r`<div class="panel activity">
                 <h3>Предложения работодателей</h3>
-                ${e.activity.map(t=>r`<p>
-                        <a href="#/teams/${t.team_id}">${c(t.team_name)}</a>:
-                        ${c(t.title)}
+                ${t.activity.map(e=>r`<p>
+                        <a href="#/teams/${e.team_id}">${c(e.team_name)}</a>:
+                        ${c(e.title)}
                       </p>`).join("")}
               </div>`:""}
         </section>
-      </div>`}function Ct(e,a){let t=new URLSearchParams(a),n=e==="orders"?{open:"Открытые",in_progress:"В работе",submitted:"На приёмке",completed:"Завершённые"}:{recruiting:"Набор участников",active:"В работе",completed:"Завершённые",available:"Открыты к найму"};return r`<form id="filters" data-section="${e}" class="filters">
+      </div>`}function At(t,a){let e=new URLSearchParams(a),n=t==="orders"?{open:"Открытые",in_progress:"В работе",submitted:"На приёмке",completed:"Завершённые"}:{recruiting:"Набор участников",active:"В работе",completed:"Завершённые",available:"Открыты к найму"};return r`<form id="filters" data-section="${t}" class="filters">
     <label class="search-field"
-      >${O("search")}<input
+      >${A("search")}<input
         name="q"
         aria-label="Поиск по названию и стеку"
         placeholder="Поиск по названию и стеку…"
-        value="${c(t.get("q")||"")}" /></label
+        value="${c(e.get("q")||"")}" /></label
     ><select name="status" aria-label="Статус">
       <option value="">Все статусы</option>
       ${Object.entries(n).map(([o,s])=>r`<option
               value="${o}"
-              ${t.get("status")===o?"selected":""}
+              ${e.get("status")===o?"selected":""}
             >
               ${s}
             </option>`).join("")}</select
@@ -1979,18 +2016,18 @@ ${c(t)}</textarea
       ><input
         type="checkbox"
         name="mine"
-        ${t.get("mine")==="true"?"checked":""}
+        ${e.get("mine")==="true"?"checked":""}
       />Только мои</label
     ><button class="btn primary">Найти</button>
-  </form>`}async function Lt(e,a){let t=await p(`/${e}${a?"?"+a:""}`);return e==="orders"?V("","Мини-заказы","",["client","employer"].includes(l.user.role)?b(`${O("plus")}Разместить заказ`,"new-order"):"")+Ct(e,a)+r`<div class="entry-list catalog-list">
-        ${t.map(Ze).join("")||I("Заказов по этим фильтрам нет")}
-      </div>`:e==="teams"?V("","Команды","",l.user.role==="developer"?b(`${O("plus")}Создать команду`,"new-team"):"")+Ct(e,a)+r`<div class="entry-list catalog-list">
-        ${t.map(Pt).join("")||I("Команд по этим фильтрам нет")}
-      </div>`:V("","Хакатоны","",l.user.role==="organizer"?b(`${O("plus")}Создать хакатон`,"new-event"):"")+r`<div class="entry-list catalog-list">
-      ${t.map(Ge).join("")||I("Хакатонов пока нет")}
-    </div>`}async function Dt(e,a){let t=await p(`/teams/${e}`);if(a!==l.routeVersion)return"";l.page=t;let n=t.owner_id===l.user.id,o="";return l.user.role==="developer"&&!t.is_member&&t.status==="recruiting"&&(o=t.my_application?F(t.my_application):b("Хочу в команду","apply-team")),n&&(o=b("Статус команды","team-status","","secondary")),l.user.role==="employer"&&t.status==="available"&&(o=b("Пригласить команду","invite-team")),r`<a class="back-link" href="#/teams">Все команды</a>`+V(c(fe[t.goal]),c(t.name),c(t.description),o)+r`<div class="detail-meta">
-        ${F(t.status)}${de(t.stack)}<span
-          >${t.members.length} участников</span
+  </form>`}async function zt(t,a){let e=await v(`/${t}${a?"?"+a:""}`);return t==="orders"?W("","Мини-заказы","",["client","employer"].includes(d.user.role)?M(`${A("plus")}Разместить заказ`,"new-order"):"")+At(t,a)+r`<div class="entry-list catalog-list">
+        ${e.map(ot).join("")||H("Заказов по этим фильтрам нет")}
+      </div>`:t==="teams"?W("","Команды","",d.user.role==="developer"?M(`${A("plus")}Создать команду`,"new-team"):"")+At(t,a)+r`<div class="entry-list catalog-list">
+        ${e.map(Dt).join("")||H("Команд по этим фильтрам нет")}
+      </div>`:W("","Хакатоны","",d.user.role==="organizer"?M(`${A("plus")}Создать хакатон`,"new-event"):"")+r`<div class="entry-list catalog-list">
+      ${e.map(it).join("")||H("Хакатонов пока нет")}
+    </div>`}async function Rt(t,a){let e=await v(`/teams/${t}`);if(a!==d.routeVersion)return"";d.page=e;let n=e.owner_id===d.user.id,o="";return d.user.role==="developer"&&!e.is_member&&e.status==="recruiting"&&(o=e.my_application?G(e.my_application):M("Хочу в команду","apply-team")),n&&(o=M("Статус команды","team-status","","secondary")),d.user.role==="employer"&&e.status==="available"&&(o=M("Пригласить команду","invite-team")),r`<a class="back-link" href="#/teams">Все команды</a>`+W(c(ke[e.goal]),c(e.name),c(e.description),o)+r`<div class="detail-meta">
+        ${G(e.status)}${be(e.stack)}<span
+          >${e.members.length} участников</span
         >
       </div>
       <div class="detail-grid">
@@ -1998,63 +2035,63 @@ ${c(t)}</textarea
           <section class="panel">
             <div class="section-head">
               <h2>Команда</h2>
-              <span class="muted">${t.members.length} участников</span>
+              <span class="muted">${e.members.length} участников</span>
             </div>
             <div class="members">
-              ${t.members.map(s=>r`<div class="member">
-                      ${Oe(s.name)}
+              ${e.members.map(s=>r`<div class="member">
+                      ${Ve(s.name)}
                       <div>
                         <strong>${c(s.name)}</strong
                         ><small
-                          >${c(s.role==="lead"?"Тимлид":De[s.specialty])}
+                          >${c(s.role==="lead"?"Тимлид":He[s.specialty])}
                           · ${c(s.level)}</small
-                        >${de(s.stack)}<small
+                        >${be(s.stack)}<small
                           >${s.done_tasks} задач · Peer review:
                           ${s.rating??"нет оценок"}</small
                         >
                       </div>
                     </div>`).join("")}
             </div>
-            ${t.open_roles?r`<div class="notice compact">
-                  Ищем в команду: ${c(t.open_roles)}
+            ${e.open_roles?r`<div class="notice compact">
+                  Ищем в команду: ${c(e.open_roles)}
                 </div>`:""}
           </section>
-          ${n&&t.applications?.some(s=>s.status==="pending")?r`<section class="panel">
+          ${n&&e.applications?.some(s=>s.status==="pending")?r`<section class="panel">
                 <h2>Заявки на вступление</h2>
-                ${t.applications.filter(s=>s.status==="pending").map(s=>r`<div class="application">
+                ${e.applications.filter(s=>s.status==="pending").map(s=>r`<div class="application">
                         <strong>${c(s.name)}</strong
                         ><small>${c(s.specialty)} · ${c(s.level)}</small>
                         <p>${c(s.message)}</p>
-                        ${de(s.stack)}
+                        ${be(s.stack)}
                         <div class="button-row">
-                          ${b("Принять","decide-team",`data-id="${s.id}" data-accept="true"`)}${b("Отклонить","decide-team",`data-id="${s.id}" data-accept="false"`,"secondary")}
+                          ${M("Принять","decide-team",`data-id="${s.id}" data-accept="true"`)}${M("Отклонить","decide-team",`data-id="${s.id}" data-accept="false"`,"secondary")}
                         </div>
                       </div>`).join("")}
-              </section>`:""}${t.is_member?r`<section class="panel kanban-panel">
+              </section>`:""}${e.is_member?r`<section class="panel kanban-panel">
                 <div class="section-head">
                   <h2>Доска задач</h2>
-                  ${b(`${O("plus")}Задача`,"new-task","","secondary")}
+                  ${M(`${A("plus")}Задача`,"new-task","","secondary")}
                 </div>
                 <div class="kanban">
-                  ${[["todo","Нужно сделать"],["doing","В работе"],["done","Готово"]].map(([s,d])=>r`<div class="kanban-column">
+                  ${[["todo","Нужно сделать"],["doing","В работе"],["done","Готово"]].map(([s,l])=>r`<div class="kanban-column">
                           <h3>
-                            ${d}<span
-                              >${t.tasks.filter(i=>i.status===s).length}</span
+                            ${l}<span
+                              >${e.tasks.filter(i=>i.status===s).length}</span
                             >
                           </h3>
-                          ${t.tasks.filter(i=>i.status===s).map(i=>r`<article class="task">
+                          ${e.tasks.filter(i=>i.status===s).map(i=>r`<article class="task">
                                   <strong>${c(i.title)}</strong
                                   >${i.description?r`<p>${c(i.description)}</p>`:""}<small>${c(i.assignee_name||"Без исполнителя")}</small>${i.deadline?r`<small
-                                        >до ${ae(i.deadline)}</small
+                                        >до ${de(i.deadline)}</small
                                       >`:""}<select
                                     data-task="${i.id}"
                                     aria-label="Статус задачи ${c(i.title)}"
                                   >
-                                    ${Object.entries({todo:"Нужно сделать",doing:"В работе",done:"Готово"}).map(([m,u])=>r`<option
-                                            value="${m}"
-                                            ${m===s?"selected":""}
+                                    ${Object.entries({todo:"Нужно сделать",doing:"В работе",done:"Готово"}).map(([p,f])=>r`<option
+                                            value="${p}"
+                                            ${p===s?"selected":""}
                                           >
-                                            ${u}
+                                            ${f}
                                           </option>`).join("")}
                                   </select>
                                 </article>`).join("")||'<p class="column-empty">Пока пусто</p>'}
@@ -2063,21 +2100,21 @@ ${c(t)}</textarea
               </section>`:""}
           <section class="panel">
             <h2>Завершённые проекты</h2>
-            ${[...t.portfolio.map(s=>r`<div class="portfolio-item">
+            ${[...e.portfolio.map(s=>r`<div class="portfolio-item">
                     <strong>${c(s.title)}</strong>
                     <p>${c(s.result_note)}</p>
-                    ${ke(s.result_url)}<span class="muted">
-                      · Заказ принят · ${te(s.budget)}</span
+                    ${Le(s.result_url)}<span class="muted">
+                      · Заказ принят · ${le(s.budget)}</span
                     >
-                  </div>`),...t.event_results.map(s=>r`<div class="portfolio-item">
+                  </div>`),...e.event_results.map(s=>r`<div class="portfolio-item">
                     <strong>${c(s.title)}</strong>
                     <p>Хакатон · ${s.score} / 100 баллов</p>
-                    ${ke(s.result_url)}
+                    ${Le(s.result_url)}
                   </div>`)].join("")||'<p class="muted">Пока нет завершённых проектов.</p>'}
           </section>
         </div>
         <aside class="detail-side">
-          ${t.is_member?r`<section class="panel">
+          ${e.is_member?r`<section class="panel">
                   <div class="section-head">
                     <h2>Чат команды</h2>
                     <button class="text-button" data-action="refresh">
@@ -2085,12 +2122,12 @@ ${c(t)}</textarea
                     </button>
                   </div>
                   <div class="chat">
-                    ${t.messages.length?t.messages.map(s=>r`<div
-                                class="chat-message ${s.user_id===l.user.id?"own":""}"
+                    ${e.messages.length?e.messages.map(s=>r`<div
+                                class="chat-message ${s.user_id===d.user.id?"own":""}"
                               >
                                 <strong>${c(s.author_name)}</strong>
                                 <p>${c(s.body)}</p>
-                                <small>${ae(s.created_at)}</small>
+                                <small>${de(s.created_at)}</small>
                               </div>`).join(""):'<p class="muted">Пока нет сообщений.</p>'}
                   </div>
                   <form id="chat-form" class="chat-form">
@@ -2108,7 +2145,7 @@ ${c(t)}</textarea
                 </section>
                 <section class="panel">
                   <h2>Peer review</h2>
-                  ${["completed","available"].includes(t.status)&&t.members.length>1?b("Оценить участника","review","","secondary"):""}${t.reviews.map(s=>r`<div class="review">
+                  ${["completed","available"].includes(e.status)&&e.members.length>1?M("Оценить участника","review","","secondary"):""}${e.reviews.map(s=>r`<div class="review">
                           <strong
                             >${c(s.author_name)} →
                             ${c(s.subject_name)}</strong
@@ -2120,48 +2157,48 @@ ${c(t)}</textarea
                           >
                         </div>`).join("")||'<p class="muted">Пока нет оценок.</p>'}
                 </section>
-                ${t.invitations.length?r`<section class="panel">
+                ${e.invitations.length?r`<section class="panel">
                       <h2>Предложения о работе</h2>
-                      ${t.invitations.map(s=>r`<div class="review">
+                      ${e.invitations.map(s=>r`<div class="review">
                               <strong>${c(s.employer_name)}</strong>
                               <p>${c(s.message)}</p>
                             </div>`).join("")}
                     </section>`:""}`:r`<section class="panel">
                 <h2>О команде</h2>
-                <p>Тимлид: ${c(t.owner_name)}</p>
+                <p>Тимлид: ${c(e.owner_name)}</p>
               </section>`}
         </aside>
-      </div>`}async function Ot(e,a){let t=await p(`/orders/${e}`),n=l.user?.role==="developer"?await p("/teams?mine=true"):[];if(a!==l.routeVersion)return"";l.page=t;let o=t.owner_id===l.user.id;l.myTeams=n;let s=l.myTeams.some(i=>i.id===t.team_id&&i.owner_id===l.user.id),d="";return l.user.role==="developer"&&t.status==="open"&&(d=b("Откликнуться командой","apply-order")),s&&t.status==="in_progress"&&(d=b("Сдать результат","submit-order")),o&&t.status==="submitted"&&(d=b("На доработку","revise-order","","secondary")+b("Принять результат","accept-order")),r`<a class="back-link" href="#/orders">Все заказы</a>`+V("МИНИ-ПРОЕКТ",c(t.title),`Заказчик: ${c(t.owner_name)}`,d)+r`<div class="detail-meta">${F(t.status)}${de(t.stack)}</div>
+      </div>`}async function Xt(t,a){let e=await v(`/orders/${t}`),n=d.user?.role==="developer"?await v("/teams?mine=true"):[];if(a!==d.routeVersion)return"";d.page=e;let o=e.owner_id===d.user.id;d.myTeams=n;let s=d.myTeams.some(i=>i.id===e.team_id&&i.owner_id===d.user.id),l="";return d.user.role==="developer"&&e.status==="open"&&(l=M("Откликнуться командой","apply-order")),s&&e.status==="in_progress"&&(l=M("Сдать результат","submit-order")),o&&e.status==="submitted"&&(l=M("На доработку","revise-order","","secondary")+M("Принять результат","accept-order")),r`<a class="back-link" href="#/orders">Все заказы</a>`+W("МИНИ-ПРОЕКТ",c(e.title),`Заказчик: ${c(e.owner_name)}`,l)+r`<div class="detail-meta">${G(e.status)}${be(e.stack)}</div>
       <div class="detail-grid">
         <div>
           <section class="panel">
             <h2>О проекте</h2>
-            <p class="long-text">${c(t.description)}</p>
+            <p class="long-text">${c(e.description)}</p>
           </section>
-          ${t.team_id?r`<section class="panel">
+          ${e.team_id?r`<section class="panel">
                 <h2>Команда проекта</h2>
-                <a class="text-link" href="#/teams/${t.team_id}"
-                  >${c(t.team_name)}</a
+                <a class="text-link" href="#/teams/${e.team_id}"
+                  >${c(e.team_name)}</a
                 >
-              </section>`:""}${t.result_url?r`<section class="panel">
+              </section>`:""}${e.result_url?r`<section class="panel">
                 <h2>Результат работы</h2>
-                <p class="long-text">${c(t.result_note)}</p>
-                ${ke(t.result_url)}
+                <p class="long-text">${c(e.result_note)}</p>
+                ${Le(e.result_url)}
               </section>`:""}
           <section class="panel">
             <div class="section-head">
               <h2>${o?"Отклики команд":"Ваши отклики"}</h2>
-              <span class="muted">${t.applications.length}</span>
+              <span class="muted">${e.applications.length}</span>
             </div>
-            ${t.applications.length?t.applications.map(i=>r`<article class="application">
+            ${e.applications.length?e.applications.map(i=>r`<article class="application">
                         <a class="text-link" href="#/teams/${i.team_id}"
                           >${c(i.team_name)}</a
                         ><small>${i.member_count} участников</small>
                         <p>${c(i.message)}</p>
-                        ${o&&t.status==="open"?b("Выбрать команду","select-team",`data-team="${i.team_id}"`):""}
-                      </article>`).join(""):I(o?"Пока нет откликов":"Отклики других команд видны заказчику")}
+                        ${o&&e.status==="open"?M("Выбрать команду","select-team",`data-team="${i.team_id}"`):""}
+                      </article>`).join(""):H(o?"Пока нет откликов":"Отклики других команд видны заказчику")}
           </section>
-          ${t.ledger?.length?r`<section class="panel">
+          ${e.ledger?.length?r`<section class="panel">
                 <h2>Демонстрационный журнал</h2>
                 <div class="table-wrap">
                   <table>
@@ -2173,12 +2210,12 @@ ${c(t)}</textarea
                       </tr>
                     </thead>
                     <tbody>
-                      ${t.ledger.map(i=>r`<tr>
+                      ${e.ledger.map(i=>r`<tr>
                               <td>
                                 ${{reserve_demo:"Демо-резерв",fee_demo:"Комиссия 15%",payout_demo:"Демо-начисление"}[i.kind]}
                               </td>
                               <td>${c(i.user_name||"Платформа")}</td>
-                              <td>${te(i.amount)}</td>
+                              <td>${le(i.amount)}</td>
                             </tr>`).join("")}
                     </tbody>
                   </table>
@@ -2188,41 +2225,41 @@ ${c(t)}</textarea
         <aside class="detail-side">
           <section class="panel budget-panel">
             <span class="eyebrow">БЮДЖЕТ ПРОЕКТА · ДЕМО</span
-            ><strong class="budget">${te(t.budget)}</strong>
+            ><strong class="budget">${le(e.budget)}</strong>
             <dl>
               <div>
                 <dt>Срок</dt>
-                <dd>${ae(t.deadline)}</dd>
+                <dd>${de(e.deadline)}</dd>
               </div>
               <div>
                 <dt>Комиссия (демо)</dt>
-                <dd>${te(Math.floor(t.budget*.15))}</dd>
+                <dd>${le(Math.floor(e.budget*.15))}</dd>
               </div>
               <div>
                 <dt>Команде (демо)</dt>
-                <dd>${te(t.budget-Math.floor(t.budget*.15))}</dd>
+                <dd>${le(e.budget-Math.floor(e.budget*.15))}</dd>
               </div>
             </dl>
           </section>
         </aside>
-      </div>`}async function At(e,a){let t=await p(`/events/${e}`);if(a!==l.routeVersion)return"";l.page=t;let n=t.owner_id===l.user.id,o="";return l.user.role==="developer"&&t.status==="registration"&&(o=t.joined?'<span class="badge accepted">Вы участвуете</span>':b("Участвовать","join-event")),n&&t.status==="registration"&&(o=b("Сформировать команды","balance-event")),n&&t.status==="active"&&(o=b("Завершить хакатон","finish-event")),r`<a class="back-link" href="#/events">Все хакатоны</a>`+V(c(t.track),c(t.title),`Организатор: ${c(t.owner_name)}`,o)+r`<div class="detail-meta">
-        ${F(t.status)}<span>До ${ae(t.deadline)}</span
-        ><span>До ${t.team_size} участников в команде</span>
+      </div>`}async function Yt(t,a){let e=await v(`/events/${t}`);if(a!==d.routeVersion)return"";d.page=e;let n=e.owner_id===d.user.id,o="";return d.user.role==="developer"&&e.status==="registration"&&(o=e.joined?'<span class="badge accepted">Вы участвуете</span>':M("Участвовать","join-event")),n&&e.status==="registration"&&(o=M("Сформировать команды","balance-event")),n&&e.status==="active"&&(o=M("Завершить хакатон","finish-event")),r`<a class="back-link" href="#/events">Все хакатоны</a>`+W(c(e.track),c(e.title),`Организатор: ${c(e.owner_name)}`,o)+r`<div class="detail-meta">
+        ${G(e.status)}<span>До ${de(e.deadline)}</span
+        ><span>До ${e.team_size} участников в команде</span>
       </div>
       <div class="detail-grid">
         <div>
           <section class="panel">
             <h2>Задача хакатона</h2>
-            <p class="long-text">${c(t.description)}</p>
+            <p class="long-text">${c(e.description)}</p>
           </section>
           <section class="panel">
             <div class="section-head">
               <h2>
-                ${t.status==="completed"?"Результаты":"Команды и работы"}
+                ${e.status==="completed"?"Результаты":"Команды и работы"}
               </h2>
-              <span class="muted">${t.teams.length} команд</span>
+              <span class="muted">${e.teams.length} команд</span>
             </div>
-            ${t.teams.length?t.teams.map((s,d)=>r`<article class="event-team">
+            ${e.teams.length?e.teams.map((s,l)=>r`<article class="event-team">
                         <div class="section-head">
                           <a class="text-link" href="#/teams/${s.team_id}"
                             >${c(s.name)}</a
@@ -2238,26 +2275,26 @@ ${c(t)}</textarea
                           ></progress>
                         </div>
                         ${s.result_url?r`<p>${c(s.result_note)}</p>
-                              ${ke(s.result_url)}`:'<p class="muted">Результат ещё не опубликован</p>'}
+                              ${Le(s.result_url)}`:'<p class="muted">Результат ещё не опубликован</p>'}
                         <div class="button-row">
-                          ${t.status==="active"&&s.owner_id===l.user.id&&s.score==null?b(s.result_url?"Обновить работу":"Сдать работу","submit-event",`data-team="${s.team_id}"`,"secondary"):""}${n&&t.status==="active"&&s.result_url?b("Оценить работу","score-event",`data-team="${s.team_id}"`):""}
+                          ${e.status==="active"&&s.owner_id===d.user.id&&s.score==null?M(s.result_url?"Обновить работу":"Сдать работу","submit-event",`data-team="${s.team_id}"`,"secondary"):""}${n&&e.status==="active"&&s.result_url?M("Оценить работу","score-event",`data-team="${s.team_id}"`):""}
                         </div>
-                      </article>`).join(""):I("Команды появятся после запуска распределения")}
+                      </article>`).join(""):H("Команды появятся после запуска распределения")}
           </section>
         </div>
         <aside class="detail-side">
           <section class="panel">
             <h2>
               Участники
-              <span class="section-count">${t.participants.length}</span>
+              <span class="section-count">${e.participants.length}</span>
             </h2>
             <div class="participant-list">
-              ${t.participants.map(s=>r`<div class="member">
-                      ${Oe(s.name,!0)}
+              ${e.participants.map(s=>r`<div class="member">
+                      ${Ve(s.name,!0)}
                       <div>
                         <strong>${c(s.name)}</strong
                         ><small
-                          >${c(De[s.specialty])} ·
+                          >${c(He[s.specialty])} ·
                           ${c(s.level)}</small
                         >
                       </div>
@@ -2265,62 +2302,62 @@ ${c(t)}</textarea
             </div>
           </section>
         </aside>
-      </div>`}function zt(){let e=l.user;return V("","Мой профиль","")+r`<div class="profile-layout">
+      </div>`}function It(){let t=d.user;return W("","Мой профиль","")+r`<div class="profile-layout">
       <section class="panel profile-summary">
-        ${Oe(e.name)}
-        <h2>${c(e.name)}</h2>
-        ${F(Le[e.role])}
-        <p class="muted">${c(e.email)}</p>
+        ${Ve(t.name)}
+        <h2>${c(t.name)}</h2>
+        ${G(Fe[t.role])}
+        <p class="muted">${c(t.email)}</p>
       </section>
       <section class="panel">
         <form id="profile-form" class="form">
-          ${w("Имя","name",{value:e.name,maxlength:80})}
+          ${S("Имя","name",{value:t.name,maxlength:80})}
           <div class="form-grid">
-            ${z("Специализация","specialty",De,e.specialty)}${z("Уровень","level",{junior:"Junior",middle:"Middle",senior:"Senior"},e.level)}
+            ${z("Специализация","specialty",He,t.specialty)}${z("Уровень","level",{junior:"Junior",middle:"Middle",senior:"Senior"},t.level)}
           </div>
-          ${w("Технологии через запятую","stack",{value:e.stack,required:!1})}${w("Часовой пояс","timezone",{value:e.timezone,maxlength:40})}${A("О себе","bio",e.bio,!1,1500)}
+          ${S("Технологии через запятую","stack",{value:t.stack,required:!1})}${S("Часовой пояс","timezone",{value:t.timezone,maxlength:40})}${O("О себе","bio",t.bio,!1,1500)}
           <p class="form-error" role="alert"></p>
           <button class="btn primary">Сохранить профиль</button>
         </form>
       </section>
-    </div>`}function Me(){let e=l.authMode==="register";D.innerHTML=r`<div class="auth-layout">
+    </div>`}function je(){let t=d.authMode==="register";D.innerHTML=r`<div class="auth-layout">
     <section class="auth-story">
-      ${Be()}
+      ${tt()}
     </section>
     <section class="auth-main">
       <div class="auth-box">
-        <h2>${e?"Регистрация":"Вход"}</h2>
+        <h2>${t?"Регистрация":"Вход"}</h2>
         <form id="auth-form" class="form">
-          ${e?w("Ваше имя","name",{maxlength:80}):""}${w("Email","email",{type:"email",maxlength:254})}${w("Пароль","password",{type:"password",maxlength:128,placeholder:e?"Не менее 10 символов":""})}${e?z("Я хочу участвовать как","role",Le):""}
+          ${t?S("Ваше имя","name",{maxlength:80}):""}${S("Email","email",{type:"email",maxlength:254})}${S("Пароль","password",{type:"password",maxlength:128,placeholder:t?"Не менее 10 символов":""})}${t?z("Я хочу участвовать как","role",Fe):""}
           <p class="form-error" role="alert"></p>
           <button class="btn primary full">
-            ${e?"Создать аккаунт":"Войти"}
+            ${t?"Создать аккаунт":"Войти"}
           </button>
         </form>
         <p class="auth-switch">
-          ${e?"Уже есть аккаунт?":"Ещё нет аккаунта?"}
+          ${t?"Уже есть аккаунт?":"Ещё нет аккаунта?"}
           <button data-action="auth-mode">
-            ${e?"Войти":"Зарегистрироваться"}
+            ${t?"Войти":"Зарегистрироваться"}
           </button>
         </p>
-        ${l.demo?r`<div class="demo-login">
+        ${d.demo?r`<div class="demo-login">
               <span class="eyebrow">ДЕМО-ВХОД</span>
               <div class="demo-roles">
-                ${Object.entries(Le).map(([a,t])=>r`<button
+                ${Object.entries(Fe).map(([a,e])=>r`<button
                         class="btn secondary"
                         data-action="demo-login"
                         data-role="${a}"
                       >
-                        ${O(a==="developer"?"code":a==="organizer"?"events":"orders")}${t}
+                        ${A(a==="developer"?"code":a==="organizer"?"events":"orders")}${e}
                       </button>`).join("")}
               </div>
             </div>`:""}
       </div>
     </section>
-  </div>`}async function X(e=!1){if(!l.user){Me();return}let a=++l.routeVersion,[t,n=""]=(location.hash.slice(1)||"/dashboard").split("?"),o=t.split("/").filter(Boolean),s=o[0]||"dashboard",d=Number(o[1]);try{let i;if(s==="dashboard"?i=await jt():s==="profile"?i=zt():["orders","teams","events"].includes(s)?i=d?await{orders:Ot,teams:Dt,events:At}[s](d,a):await Lt(s,n):i=I("Страница не найдена",'<a href="#/dashboard">Вернуться к обзору</a>'),a!==l.routeVersion)return;let m=D.querySelector("main[data-path]");Ue(i,s),e&&window.scrollTo(0,0);let u=D.querySelector("main");u.dataset.path=t,u.dataset.query=n,yt(u,s,m?.dataset)}catch(i){if(a!==l.routeVersion)return;i.status===401?(l.user=null,Me()):Ue(V("ОШИБКА","Не удалось открыть страницу",c(i.message),b("Повторить","refresh")),s)}}var Rt=null;function R(e,a,t,n="Сохранить"){le.innerHTML=r`<div class="modal-head">
-      <h2>${e}</h2>
+  </div>`}async function X(t=!1){if(!d.user){je();return}let a=++d.routeVersion,[e,n=""]=(location.hash.slice(1)||"/dashboard").split("?"),o=e.split("/").filter(Boolean),s=o[0]||"dashboard",l=Number(o[1]);try{let i;if(s==="dashboard"?i=await Ot():s==="profile"?i=It():["orders","teams","events"].includes(s)?i=l?await{orders:Xt,teams:Rt,events:Yt}[s](l,a):await zt(s,n):i=H("Страница не найдена",'<a href="#/dashboard">Вернуться к обзору</a>'),a!==d.routeVersion)return;let p=D.querySelector("main[data-path]");nt(i,s),t&&window.scrollTo(0,0);let f=D.querySelector("main");f.dataset.path=e,f.dataset.query=n,kt(f,s,p?.dataset)}catch(i){if(a!==d.routeVersion)return;i.status===401?(d.user=null,je()):nt(W("ОШИБКА","Не удалось открыть страницу",c(i.message),M("Повторить","refresh")),s)}}var Bt=null;function R(t,a,e,n="Сохранить"){ge.innerHTML=r`<div class="modal-head">
+      <h2>${t}</h2>
       <button class="icon-btn" data-action="close-modal" aria-label="Закрыть">
-        ${O("close")}
+        ${A("close")}
       </button>
     </div>
     <form id="modal-form" class="form">
@@ -2331,17 +2368,17 @@ ${c(t)}</textarea
           Отмена</button
         ><button class="btn primary">${n}</button>
       </div>
-    </form>`,Rt=t,le.showModal()}function Se(e,a,t,n="Подтвердить"){R(e,r`<p class="long-text">${c(a)}</p>`,async()=>t(),n)}function va(e){e==="team"&&R("Новая команда",w("Название","name",{maxlength:80})+A("О команде","description")+z("Цель","goal",fe)+w("Стек через запятую","stack",{placeholder:"Go, React, PostgreSQL"})+w("Кого ищете","openRoles",{required:!1,placeholder:"Frontend, QA"}),async a=>{let t=await p("/teams",{method:"POST",body:a});location.hash=`/teams/${t.id}`},"Создать команду"),e==="order"&&R("Разместить мини-заказ",w("Название проекта","title",{maxlength:120})+A("Техническое задание","description","",!0,6e3)+w("Стек через запятую","stack")+r`<div class="form-grid">
-            ${w("Бюджет (демо), ₽","budget",{type:"number",min:1e3,max:1e7,value:5e4})}${w("Срок сдачи","deadline",{type:"date",min:Ae(),value:Fe()})}
-          </div>`,async a=>{let t=await p("/orders",{method:"POST",body:{...a,budget:Number(a.budget)}});location.hash=`/orders/${t.id}`},"Опубликовать"),e==="event"&&R("Новый хакатон",w("Название","title",{maxlength:120})+A("Задача и критерии оценки","description","",!0,6e3)+w("Трек","track",{maxlength:120,placeholder:"Образование, продуктивность, экология…"})+r`<div class="form-grid">
-          ${w("Максимум в команде","team_size",{type:"number",min:2,max:8,value:3})}${w("Срок сдачи работ","deadline",{type:"date",min:Ae(),value:Fe()})}
-        </div>`,async a=>{let t=await p("/events",{method:"POST",body:{...a,team_size:Number(a.team_size)}});location.hash=`/events/${t.id}`},"Создать хакатон")}async function ga(e,a){let t=l.page;switch(e){case"theme":{let n=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=n,a.setAttribute("aria-checked",String(n==="dark"));try{localStorage.setItem("devcrew-theme",n)}catch{}break}case"replay-brand":case"replay-mascot":{let n=a.closest(".brand-hero")?.querySelector(".crew-mascot"),o=e==="replay-brand"&&n?[a,n]:[a];for(let s of o)s.classList.remove("is-playing");n?.classList.toggle("mascot-timed",e==="replay-brand"),a.getBoundingClientRect();for(let s of o)s.classList.add("is-playing");break}case"logout":await p("/auth/logout",{method:"POST"}),l.user=null,l.page=null,l.routeVersion++,Me();break;case"auth-mode":l.authMode=l.authMode==="login"?"register":"login",Me();break;case"demo-login":{let n={developer:"dev",client:"client",organizer:"organizer",employer:"employer"}[a.dataset.role]+"@devcrew.local";await p("/auth/login",{method:"POST",body:{email:n,password:"DevCrew2026!"}}),l.user=await p("/me"),location.hash="/dashboard",await X();break}case"close-modal":le.close();break;case"refresh":l.user?await X():await Xt();break;case"new-team":case"new-order":case"new-event":va(e.slice(4));break;case"apply-team":R("Присоединиться к команде",A("Сообщение команде","message"),n=>p(`/teams/${t.id}/applications`,{method:"POST",body:n}),"Отправить заявку");break;case"decide-team":await p(`/teams/${t.id}/applications/${a.dataset.id}/decision`,{method:"POST",body:{accept:a.dataset.accept==="true"}}),Y("Заявка рассмотрена"),await X();break;case"team-status":R("Статус команды",z("Статус","status",{recruiting:"Набор участников",active:"В работе",completed:"Работа завершена",available:"Доступна для найма"},t.status),n=>p(`/teams/${t.id}`,{method:"PATCH",body:n}));break;case"new-task":R("Новая задача",w("Название","title",{maxlength:160})+A("Описание","description","",!1)+z("Исполнитель","assignee_id",{0:"Без исполнителя",...Object.fromEntries(t.members.map(n=>[n.id,n.name]))})+w("Срок","deadline",{type:"date",required:!1,min:Ae()}),n=>p(`/teams/${t.id}/tasks`,{method:"POST",body:{...n,assignee_id:Number(n.assignee_id)}}),"Создать задачу");break;case"review":{let n=t.members.filter(o=>o.id!==l.user.id&&!t.reviews.some(s=>s.author_id===l.user.id&&s.user_id===o.id));if(!n.length){Y("Вы уже оценили всех участников");break}R("Оценка участника",z("Участник","user_id",Object.fromEntries(n.map(o=>[o.id,o.name])))+r`<div class="form-grid">
+    </form>`,Bt=e,ge.showModal()}function De(t,a,e,n="Подтвердить"){R(t,r`<p class="long-text">${c(a)}</p>`,async()=>e(),n)}function wa(t){t==="team"&&R("Новая команда",S("Название","name",{maxlength:80})+O("О команде","description")+z("Цель","goal",ke)+S("Стек через запятую","stack",{placeholder:"Go, React, PostgreSQL"})+S("Кого ищете","openRoles",{required:!1,placeholder:"Frontend, QA"}),async a=>{let e=await v("/teams",{method:"POST",body:a});location.hash=`/teams/${e.id}`},"Создать команду"),t==="order"&&R("Разместить мини-заказ",S("Название проекта","title",{maxlength:120})+O("Техническое задание","description","",!0,6e3)+S("Стек через запятую","stack")+r`<div class="form-grid">
+            ${S("Бюджет (демо), ₽","budget",{type:"number",min:1e3,max:1e7,value:5e4})}${S("Срок сдачи","deadline",{type:"date",min:Ue(),value:at()})}
+          </div>`,async a=>{let e=await v("/orders",{method:"POST",body:{...a,budget:Number(a.budget)}});location.hash=`/orders/${e.id}`},"Опубликовать"),t==="event"&&R("Новый хакатон",S("Название","title",{maxlength:120})+O("Задача и критерии оценки","description","",!0,6e3)+S("Трек","track",{maxlength:120,placeholder:"Образование, продуктивность, экология…"})+r`<div class="form-grid">
+          ${S("Максимум в команде","team_size",{type:"number",min:2,max:8,value:3})}${S("Срок сдачи работ","deadline",{type:"date",min:Ue(),value:at()})}
+        </div>`,async a=>{let e=await v("/events",{method:"POST",body:{...a,team_size:Number(a.team_size)}});location.hash=`/events/${e.id}`},"Создать хакатон")}async function Ma(t,a){let e=d.page;switch(t){case"theme":{let n=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=n,a.setAttribute("aria-checked",String(n==="dark"));try{localStorage.setItem("devcrew-theme",n)}catch{}break}case"replay-brand":case"replay-mascot":{let n=a.closest(".brand-hero")?.querySelector(".crew-mascot"),o=t==="replay-brand"&&n?[a,n]:[a];for(let s of o)s.classList.remove("is-playing");n?.classList.toggle("mascot-timed",t==="replay-brand"),a.getBoundingClientRect();for(let s of o)s.classList.add("is-playing");break}case"logout":await v("/auth/logout",{method:"POST"}),d.user=null,d.page=null,d.routeVersion++,je();break;case"auth-mode":d.authMode=d.authMode==="login"?"register":"login",je();break;case"demo-login":{let n={developer:"dev",client:"client",organizer:"organizer",employer:"employer"}[a.dataset.role]+"@devcrew.local";await v("/auth/login",{method:"POST",body:{email:n,password:"DevCrew2026!"}}),d.user=await v("/me"),location.hash="/dashboard",await X();break}case"close-modal":ge.close();break;case"refresh":d.user?await X():await Nt();break;case"new-team":case"new-order":case"new-event":wa(t.slice(4));break;case"apply-team":R("Присоединиться к команде",O("Сообщение команде","message"),n=>v(`/teams/${e.id}/applications`,{method:"POST",body:n}),"Отправить заявку");break;case"decide-team":await v(`/teams/${e.id}/applications/${a.dataset.id}/decision`,{method:"POST",body:{accept:a.dataset.accept==="true"}}),V("Заявка рассмотрена"),await X();break;case"team-status":R("Статус команды",z("Статус","status",{recruiting:"Набор участников",active:"В работе",completed:"Работа завершена",available:"Доступна для найма"},e.status),n=>v(`/teams/${e.id}`,{method:"PATCH",body:n}));break;case"new-task":R("Новая задача",S("Название","title",{maxlength:160})+O("Описание","description","",!1)+z("Исполнитель","assignee_id",{0:"Без исполнителя",...Object.fromEntries(e.members.map(n=>[n.id,n.name]))})+S("Срок","deadline",{type:"date",required:!1,min:Ue()}),n=>v(`/teams/${e.id}/tasks`,{method:"POST",body:{...n,assignee_id:Number(n.assignee_id)}}),"Создать задачу");break;case"review":{let n=e.members.filter(o=>o.id!==d.user.id&&!e.reviews.some(s=>s.author_id===d.user.id&&s.user_id===o.id));if(!n.length){V("Вы уже оценили всех участников");break}R("Оценка участника",z("Участник","user_id",Object.fromEntries(n.map(o=>[o.id,o.name])))+r`<div class="form-grid">
             ${z("Качество работы","quality",{1:"1",2:"2",3:"3",4:"4",5:"5"},5)}${z("Коммуникация","communication",{1:"1",2:"2",3:"3",4:"4",5:"5"},5)}${z("Соблюдение сроков","reliability",{1:"1",2:"2",3:"3",4:"4",5:"5"},5)}
-          </div>`+A("Комментарий","comment"),o=>p(`/teams/${t.id}/reviews`,{method:"POST",body:{...o,user_id:Number(o.user_id),quality:Number(o.quality),communication:Number(o.communication),reliability:Number(o.reliability)}}),"Отправить оценку");break}case"invite-team":R("Пригласить команду",A("Предложение и контакты для связи","message"),n=>p(`/teams/${t.id}/invitations`,{method:"POST",body:n}),"Отправить предложение");break;case"apply-order":{let n=l.myTeams.filter(o=>o.owner_id===l.user.id&&o.status!=="completed"&&!t.applications.some(s=>s.team_id===o.id));if(!n.length){Y("Нужна ваша команда без отклика на этот заказ. Создайте её в разделе «Команды».");break}R("Отклик на заказ",z("Команда","team_id",Object.fromEntries(n.map(o=>[o.id,o.name])))+A("Подход, опыт и сроки","message"),o=>p(`/orders/${t.id}/applications`,{method:"POST",body:{...o,team_id:Number(o.team_id)}}),"Отправить отклик");break}case"select-team":Se("Выбрать команду",`Заказ перейдёт в работу. Состав команды для демо-начислений будет зафиксирован. В журнале появится виртуальный резерв ${te(t.budget)}. Реальные деньги не списываются.`,()=>p(`/orders/${t.id}/select`,{method:"POST",body:{team_id:Number(a.dataset.team)}}),"Выбрать и начать");break;case"submit-order":R("Сдать результат",w("Ссылка на результат","url",{type:"url",maxlength:1e3,placeholder:"https://github.com/…"})+A("Что сделано и как проверить","note"),n=>p(`/orders/${t.id}/submit`,{method:"POST",body:n}),"Отправить на приёмку");break;case"accept-order":Se("Принять результат","Проект попадёт в портфолио команды. Комиссия составит 15%, оставшаяся сумма будет поровну начислена исходному составу в демо-журнале. Реальных переводов нет.",()=>p(`/orders/${t.id}/accept`,{method:"POST"}),"Принять работу");break;case"revise-order":Se("Вернуть на доработку","Заказ вернётся в работу. Тимлид сможет отправить обновлённый результат.",()=>p(`/orders/${t.id}/revision`,{method:"POST"}),"Вернуть");break;case"join-event":await p(`/events/${t.id}/join`,{method:"POST"}),Y("Вы зарегистрированы"),await X();break;case"balance-event":Se("Сформировать команды",`Регистрация закроется. ${t.participants.length} участников будут распределены по специализациям и опыту. Максимум ${t.team_size} человек в команде. Повторное распределение не предусмотрено.`,()=>p(`/events/${t.id}/balance`,{method:"POST"}),"Сформировать");break;case"submit-event":R("Сдать работу хакатона",w("Ссылка на проект","url",{type:"url",maxlength:1e3})+A("Описание результата","note"),n=>p(`/events/${t.id}/submit`,{method:"POST",body:{...n,team_id:Number(a.dataset.team)}}),"Сдать работу");break;case"score-event":R("Оценить работу",w("Оценка от 0 до 100","score",{type:"number",min:0,max:100,value:80}),n=>p(`/events/${t.id}/score`,{method:"POST",body:{team_id:Number(a.dataset.team),score:Number(n.score)}}),"Сохранить оценку");break;case"finish-event":Se("Завершить хакатон","Все работы должны быть сданы и оценены. Результаты станут публичными и появятся в портфолио команд.",()=>p(`/events/${t.id}/finish`,{method:"POST"}),"Завершить");break}}document.addEventListener("click",async e=>{let a=e.target.closest("[data-action]");if(a&&(e.preventDefault(),!a.disabled)){a.disabled=!0;try{await ga(a.dataset.action,a)}catch(t){Y(t.message)}finally{a.disabled=!1}}});document.addEventListener("submit",async e=>{let a=e.target;if(!["auth-form","modal-form","profile-form","chat-form","filters"].includes(a.id))return;e.preventDefault();let t=Object.fromEntries(new FormData(a)),n=a.querySelector('button:not([type="button"])');if(n?.disabled)return;let o=a.querySelector(".form-error");o&&(o.textContent=""),n&&(n.disabled=!0);try{if(a.id==="filters"){let s=new URLSearchParams;t.q&&s.set("q",t.q),t.status&&s.set("status",t.status),t.mine&&s.set("mine","true");let d=`#/${a.dataset.section}${s.size?`?${s}`:""}`;location.hash===d?await X():location.hash=d}a.id==="auth-form"&&(await p(`/auth/${l.authMode}`,{method:"POST",body:t}),l.user=await p("/me"),location.hash="/dashboard",await X()),a.id==="modal-form"&&(await Rt(t),le.close(),Y("Готово, изменения сохранены"),await X()),a.id==="profile-form"&&(await p("/me",{method:"PATCH",body:t}),l.user=await p("/me"),Y("Профиль сохранён"),await X()),a.id==="chat-form"&&(await p(`/teams/${l.page.id}/messages`,{method:"POST",body:t}),await X())}catch(s){o?o.textContent=s.message:Y(s.message)}finally{n&&(n.disabled=!1)}});document.addEventListener("change",async e=>{let a=e.target;if(!a.matches("[data-task]"))return;let t=location.hash,n=Number(a.dataset.task),o=a.closest(".task")?.getBoundingClientRect();a.disabled=!0;try{if(await p(`/teams/${l.page.id}/tasks/${a.dataset.task}`,{method:"PATCH",body:{status:a.value}}),Y("Статус задачи обновлён"),location.hash===t){await X();let s=location.hash===t?D.querySelector(`[data-task="${n}"]`):null;wt(s?.closest(".task"),o)}}catch(s){Y(s.message),await X()}finally{a.disabled=!1}});window.addEventListener("hashchange",()=>{le.open&&le.close(),X(!0)});async function Xt(){try{let e=await p("/health");l.demo=e.demo;try{l.user=await p("/me")}catch(a){if(a.status!==401)throw a;l.user=null}await X()}catch(e){D.innerHTML=r`<div class="boot">
+          </div>`+O("Комментарий","comment"),o=>v(`/teams/${e.id}/reviews`,{method:"POST",body:{...o,user_id:Number(o.user_id),quality:Number(o.quality),communication:Number(o.communication),reliability:Number(o.reliability)}}),"Отправить оценку");break}case"invite-team":R("Пригласить команду",O("Предложение и контакты для связи","message"),n=>v(`/teams/${e.id}/invitations`,{method:"POST",body:n}),"Отправить предложение");break;case"apply-order":{let n=d.myTeams.filter(o=>o.owner_id===d.user.id&&o.status!=="completed"&&!e.applications.some(s=>s.team_id===o.id));if(!n.length){V("Нужна ваша команда без отклика на этот заказ. Создайте её в разделе «Команды».");break}R("Отклик на заказ",z("Команда","team_id",Object.fromEntries(n.map(o=>[o.id,o.name])))+O("Подход, опыт и сроки","message"),o=>v(`/orders/${e.id}/applications`,{method:"POST",body:{...o,team_id:Number(o.team_id)}}),"Отправить отклик");break}case"select-team":De("Выбрать команду",`Заказ перейдёт в работу. Состав команды для демо-начислений будет зафиксирован. В журнале появится виртуальный резерв ${le(e.budget)}. Реальные деньги не списываются.`,()=>v(`/orders/${e.id}/select`,{method:"POST",body:{team_id:Number(a.dataset.team)}}),"Выбрать и начать");break;case"submit-order":R("Сдать результат",S("Ссылка на результат","url",{type:"url",maxlength:1e3,placeholder:"https://github.com/…"})+O("Что сделано и как проверить","note"),n=>v(`/orders/${e.id}/submit`,{method:"POST",body:n}),"Отправить на приёмку");break;case"accept-order":De("Принять результат","Проект попадёт в портфолио команды. Комиссия составит 15%, оставшаяся сумма будет поровну начислена исходному составу в демо-журнале. Реальных переводов нет.",()=>v(`/orders/${e.id}/accept`,{method:"POST"}),"Принять работу");break;case"revise-order":De("Вернуть на доработку","Заказ вернётся в работу. Тимлид сможет отправить обновлённый результат.",()=>v(`/orders/${e.id}/revision`,{method:"POST"}),"Вернуть");break;case"join-event":await v(`/events/${e.id}/join`,{method:"POST"}),V("Вы зарегистрированы"),await X();break;case"balance-event":De("Сформировать команды",`Регистрация закроется. ${e.participants.length} участников будут распределены по специализациям и опыту. Максимум ${e.team_size} человек в команде. Повторное распределение не предусмотрено.`,()=>v(`/events/${e.id}/balance`,{method:"POST"}),"Сформировать");break;case"submit-event":R("Сдать работу хакатона",S("Ссылка на проект","url",{type:"url",maxlength:1e3})+O("Описание результата","note"),n=>v(`/events/${e.id}/submit`,{method:"POST",body:{...n,team_id:Number(a.dataset.team)}}),"Сдать работу");break;case"score-event":R("Оценить работу",S("Оценка от 0 до 100","score",{type:"number",min:0,max:100,value:80}),n=>v(`/events/${e.id}/score`,{method:"POST",body:{team_id:Number(a.dataset.team),score:Number(n.score)}}),"Сохранить оценку");break;case"finish-event":De("Завершить хакатон","Все работы должны быть сданы и оценены. Результаты станут публичными и появятся в портфолио команд.",()=>v(`/events/${e.id}/finish`,{method:"POST"}),"Завершить");break}}document.addEventListener("click",async t=>{let a=t.target.closest("[data-action]");if(a&&(t.preventDefault(),!a.disabled)){a.disabled=!0;try{await Ma(a.dataset.action,a)}catch(e){V(e.message)}finally{a.disabled=!1}}});document.addEventListener("submit",async t=>{let a=t.target;if(!["auth-form","modal-form","profile-form","chat-form","filters"].includes(a.id))return;t.preventDefault();let e=Object.fromEntries(new FormData(a)),n=a.querySelector('button:not([type="button"])');if(n?.disabled)return;let o=a.querySelector(".form-error");o&&(o.textContent=""),n&&(n.disabled=!0);try{if(a.id==="filters"){let s=new URLSearchParams;e.q&&s.set("q",e.q),e.status&&s.set("status",e.status),e.mine&&s.set("mine","true");let l=`#/${a.dataset.section}${s.size?`?${s}`:""}`;location.hash===l?await X():location.hash=l}a.id==="auth-form"&&(await v(`/auth/${d.authMode}`,{method:"POST",body:e}),d.user=await v("/me"),location.hash="/dashboard",await X()),a.id==="modal-form"&&(await Bt(e),ge.close(),V("Готово, изменения сохранены"),await X()),a.id==="profile-form"&&(await v("/me",{method:"PATCH",body:e}),d.user=await v("/me"),V("Профиль сохранён"),await X()),a.id==="chat-form"&&(await v(`/teams/${d.page.id}/messages`,{method:"POST",body:e}),await X())}catch(s){o?o.textContent=s.message:V(s.message)}finally{n&&(n.disabled=!1)}});document.addEventListener("change",async t=>{let a=t.target;if(!a.matches("[data-task]"))return;let e=location.hash,n=Number(a.dataset.task),o=a.closest(".task")?.getBoundingClientRect();a.disabled=!0;try{if(await v(`/teams/${d.page.id}/tasks/${a.dataset.task}`,{method:"PATCH",body:{status:a.value}}),V("Статус задачи обновлён"),location.hash===e){await X();let s=location.hash===e?D.querySelector(`[data-task="${n}"]`):null;xt(s?.closest(".task"),o)}}catch(s){V(s.message),await X()}finally{a.disabled=!1}});window.addEventListener("hashchange",()=>{ge.open&&ge.close(),X(!0)});async function Nt(){try{let t=await v("/health");d.demo=t.demo;try{d.user=await v("/me")}catch(a){if(a.status!==401)throw a;d.user=null}await X()}catch(t){D.innerHTML=r`<div class="boot">
       <h1>DevCrew</h1>
-      <p>${c(e.message)}</p>
+      <p>${c(t.message)}</p>
       <button class="btn primary" data-action="refresh">Повторить</button>
-    </div>`}}try{document.documentElement.dataset.theme=localStorage.getItem("devcrew-theme")||"light"}catch{document.documentElement.dataset.theme="light"}await Xt();
+    </div>`}}try{document.documentElement.dataset.theme=localStorage.getItem("devcrew-theme")||"light"}catch{document.documentElement.dataset.theme="light"}await Nt();
 </script>
   </head>
   <body>
